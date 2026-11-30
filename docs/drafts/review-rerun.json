@@ -1637,9 +1637,9 @@
    "note": "South Africa were 3 for 126 when he came in, 51 behind. He made 103, 24% of the 431, and South Africa won by 9 wickets."
   },
   "rules": "no",
-  "score": 32.9,
+  "score": 36.9,
   "gate": "",
-  "parts": "need 18, carry 6.9, stakes 6, occasion 5, opposition -3",
+  "parts": "need 18, carry 6.9, stakes 6, occasion 5, attack 4, opposition -3",
   "reason": "He made 24% of the team's runs. The match didn't hinge on it: he came in at 3 for 126.",
   "scenario": null,
   "verdict": [
