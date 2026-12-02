@@ -38,13 +38,18 @@ export function startPush(onOpen) {
 
 /**
  * Alerts are on by default: on launch, ask iOS for permission. iOS only shows its "Allow notifications" pop-up the first
- * time (while the answer is still undecided); after that this does nothing, so it never nags. Allowing opts the reader in,
- * and switching alerts off under More (an opt-out) is remembered, because this never opts anyone back in.
+ * time (while the answer is still undecided); after that this does nothing, so it never nags. Allowing opts the reader in
+ * explicitly (OneSignal does not always do it by itself, which left the switch under More off). Switching alerts off under
+ * More is remembered: once permission is already granted this never opts anyone back in.
  */
 export async function offerAlerts() {
   const os = load();
   if (!os) return;
-  try { await os.Notifications.requestPermission(false); } catch (e) { /* ignore */ }
+  try {
+    const had = !!(await os.Notifications.getPermissionAsync());
+    const ok = await os.Notifications.requestPermission(false);
+    if (ok && !had) os.User.pushSubscription.optIn(); // allowed just now
+  } catch (e) { /* ignore */ }
 }
 
 /** Is the reader currently set up to get alerts? */

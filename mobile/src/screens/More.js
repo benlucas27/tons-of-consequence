@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, Text, View, StyleSheet, Switch } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
 import { Screen, H, Small } from '../ui';
 import { pushAvailable, alertsOn, turnAlertsOn, turnAlertsOff } from '../push';
 import { C, F } from '../theme';
@@ -14,7 +15,16 @@ const ITEMS = [
 function Alerts() {
   const [on, setOn] = useState(false);
   const can = pushAvailable();
-  useEffect(() => { alertsOn().then(setOn); }, []);
+  // Read the setting every time this tab is shown (and again a moment later, as the subscription can lag behind the pop-up).
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (!focused) return undefined;
+    let live = true;
+    const check = () => alertsOn().then((v) => { if (live) setOn(v); });
+    check();
+    const t = setTimeout(check, 1500);
+    return () => { live = false; clearTimeout(t); };
+  }, [focused]);
   const change = async (v) => { if (v) setOn(await turnAlertsOn()); else { await turnAlertsOff(); setOn(false); } };
   return (
     <View style={s.item}>
