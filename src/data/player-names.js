@@ -693,4 +693,12 @@ export const PLAYER_NAMES = {
   "Garfield Sobers": "Garry Sobers",
   "Liton Das": "Litton Das",
   "Nazmul Hossain Shanto": "Najmul Hossain Shanto",
+  "ML Jaisimha": "M. L. Jaisimha",
+  "MJK Smith": "M. J. K. Smith",
+  "WG Grace": "W. G. Grace",
+  "AG Steel": "A. G. Steel",
+  "CB Fry": "C. B. Fry",
+  "RE Foster": "R. E. Foster",
+  "JW Hearne": "J. W. Hearne",
+  "AG Kripal Singh": "A. G. Kripal Singh",
 };
