@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { fetchRecentCenturies, naturalKey, PIPELINE_FLOOR } from '../src/lib/cricsheet.js';
 import { sameInningsLoosely } from '../src/lib/naturalKey.js';
-import { scoreLevers, writeStory, tagsFor } from '../src/lib/heuristics.js';
+import { scoreLevers, writeStory, tagsFor, outcomeSentence } from '../src/lib/heuristics.js';
 import { teamCodeFor } from '../src/lib/countries.js';
 import { canonicalPlayer } from '../src/data/name-aliases.js';
 
@@ -89,7 +89,11 @@ if (!write) {
   let src = readFileSync(dataFile, 'utf8').trimEnd();
   if (!src.endsWith('];')) throw new Error('Unexpected end of sample.js; refusing to edit.');
   for (const { row, hit } of settled) {
-    src = src.split('\n').map((line) => (line.trimStart().startsWith(`{id:${row.id},`) ? line.replace('matchResult:"live"', `matchResult:"${hit.matchResult}"`) : line)).join('\n');
+    // Settle the result, and swap the automatic story's "still in progress" ending for how the match finished.
+    const ending = outcomeSentence({ ...row, matchResult: hit.matchResult });
+    src = src.split('\n').map((line) => (line.trimStart().startsWith(`{id:${row.id},`)
+      ? line.replace('matchResult:"live"', `matchResult:"${hit.matchResult}"`).replace('The match is still in progress."', `${ending}"`)
+      : line)).join('\n');
   }
   const body = src.slice(0, -2).trimEnd();
   writeFileSync(dataFile, rows.length ? body + ',\n' + rows.map((r) => '  ' + obj(r)).join(',\n') + '\n];\n' : body + '\n];\n');
