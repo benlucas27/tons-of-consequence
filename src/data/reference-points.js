@@ -625,18 +625,18 @@ export const REFERENCE_POINTS = {
   "awayTons": 1
  },
  "Rishabh Pant|IND": {
-  "hundreds": 8,
+  "hundreds": 9,
   "results": {
-   "known": 8,
+   "known": 9,
    "won": 2,
-   "drawn": 1,
+   "drawn": 2,
    "lost": 5
   },
-  "measured": 8,
+  "measured": 9,
   "tons": 1,
   "byTier": [
    6,
-   1,
+   2,
    0,
    1
   ],
@@ -646,7 +646,7 @@ export const REFERENCE_POINTS = {
    0,
    0
   ],
-  "away": 6,
+  "away": 7,
   "home": 2,
   "awayTons": 0
  },
