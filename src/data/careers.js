@@ -2,7 +2,7 @@
  * Career batting figures for the players in src/data/compare-sets.js, worked out from Cricsheet's ball-by-ball
  * archive by scripts/build-careers.mjs. Generated: do not edit by hand. Hundreds are checked against the dataset.
  */
-export const CAREERS_AS_OF = "2026-10-22";
+export const CAREERS_AS_OF = "2026-12-01";
 export const CAREERS = {
   "Steve Smith|AUS": {
     "name": "Steve Smith",
@@ -244,19 +244,19 @@ export const CAREERS = {
   },
   "Babar Azam|PAK": {
     "name": "Babar Azam",
-    "matches": 66,
-    "innings": 122,
+    "matches": 68,
+    "innings": 125,
     "notOuts": 11,
-    "runs": 4771,
-    "balls": 8614,
+    "runs": 4863,
+    "balls": 8729,
     "highScore": 196,
     "highScoreNotOut": false,
     "hundreds": 9,
     "doubleHundreds": 0,
-    "fifties": 34,
+    "fifties": 35,
     "ducks": 8,
     "firstTest": "2016-10-13",
-    "lastTest": "2026-09-09"
+    "lastTest": "2026-11-17"
   },
   "Hashim Amla|SA": {
     "name": "Hashim Amla",
@@ -310,11 +310,11 @@ export const CAREERS = {
   },
   "Travis Head|AUS": {
     "name": "Travis Head",
-    "matches": 69,
-    "innings": 118,
+    "matches": 70,
+    "innings": 120,
     "notOuts": 6,
-    "runs": 4808,
-    "balls": 6928,
+    "runs": 4863,
+    "balls": 7003,
     "highScore": 175,
     "highScoreNotOut": false,
     "hundreds": 13,
@@ -322,39 +322,39 @@ export const CAREERS = {
     "fifties": 20,
     "ducks": 7,
     "firstTest": "2018-10-07",
-    "lastTest": "2026-10-18"
+    "lastTest": "2026-10-27"
   },
   "Marnus Labuschagne|AUS": {
     "name": "Marnus Labuschagne",
-    "matches": 67,
-    "innings": 121,
+    "matches": 68,
+    "innings": 123,
     "notOuts": 9,
-    "runs": 4857,
-    "balls": 9314,
+    "runs": 4861,
+    "balls": 9322,
     "highScore": 215,
     "highScoreNotOut": false,
     "hundreds": 11,
     "doubleHundreds": 2,
     "fifties": 25,
-    "ducks": 4,
+    "ducks": 5,
     "firstTest": "2018-10-07",
-    "lastTest": "2026-10-18"
+    "lastTest": "2026-10-27"
   },
   "Yashasvi Jaiswal|IND": {
     "name": "Yashasvi Jaiswal",
-    "matches": 30,
-    "innings": 56,
+    "matches": 32,
+    "innings": 59,
     "notOuts": 2,
-    "runs": 2588,
-    "balls": 3896,
+    "runs": 2695,
+    "balls": 4046,
     "highScore": 214,
     "highScoreNotOut": true,
     "hundreds": 7,
     "doubleHundreds": 2,
-    "fifties": 13,
-    "ducks": 7,
+    "fifties": 14,
+    "ducks": 8,
     "firstTest": "2023-07-12",
-    "lastTest": "2026-08-23"
+    "lastTest": "2026-11-27"
   },
   "Kevin Pietersen|ENG": {
     "name": "Kevin Pietersen",
@@ -408,19 +408,19 @@ export const CAREERS = {
   },
   "Rishabh Pant|IND": {
     "name": "Rishabh Pant",
-    "matches": 51,
-    "innings": 89,
+    "matches": 53,
+    "innings": 91,
     "notOuts": 5,
-    "runs": 3644,
-    "balls": 4902,
+    "runs": 3795,
+    "balls": 5094,
     "highScore": 159,
     "highScoreNotOut": true,
-    "hundreds": 8,
+    "hundreds": 9,
     "doubleHundreds": 0,
     "fifties": 20,
     "ducks": 3,
     "firstTest": "2018-08-18",
-    "lastTest": "2026-08-23"
+    "lastTest": "2026-11-27"
   },
   "Adam Gilchrist|AUS": {
     "name": "Adam Gilchrist",
