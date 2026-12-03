@@ -60,3 +60,15 @@ One answer per line, in `src/lib/reviewReply.js`'s grammar: `1 y`, `2 n`, `1, 3 
 
 Routines live at https://claude.ai/code/routines (pause, edit the schedule, run now). To try the apply step on a made-up review without touching the site, run
 `node scripts/weekly-review-apply.mjs --review review.json --reply reply.txt` (no `--write`), where `reply.txt` holds `all y`.
+
+## Standing decisions (3 Dec 2026)
+
+1. **Site and email on unmeasured draws.** The site keeps its existing wording for hundreds without a ball-by-ball record: a
+   provisional "No: a good ton" with the reason and a medium-confidence label (960 verdicts use it). The email reports that and
+   the rules' "cannot tell yet" as one position, naming the one missing fact (for example the lead when he came in). A ruling
+   in `src/data/consequence-overrides.js`, or Cricsheet's data arriving, settles it. Changing the site-wide wording is Ben's call.
+2. **New players' names.** The weekly scan uses the spelling its sources agree on (for example "Towhid Hridoy", "M Ackerman").
+   `sameInningsLoosely` (`src/lib/naturalKey.js`) makes the Season and monthly updates skip an innings already on the site under
+   a different spelling, and they print the one line to add to `src/data/name-aliases.js` to link the two.
+3. **Rows already on the site are trusted.** The scan does not flag Cricsheet rows as wrong unless two opened sources contradict
+   them. #4635 (Shadman Islam 105 off 234, Dhaka) matches two separate reads of Wikipedia's series page.

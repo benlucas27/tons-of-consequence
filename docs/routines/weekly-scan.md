@@ -59,7 +59,9 @@ it. If you are unsure whether something is allowed, do not do it, and say so in 
      faced; if two sources give different balls faced, it is NOT verified;
    - the site does not already have it (compare with step 1).
    Use the name exactly as the dataset spells that player (step 1); a new player is "initials surname", for example
-   "HM Nicholls", with `fullName`. Anything that fails is HELD: it is not added, and it goes in the email only if it could be a ToC
+   "HM Nicholls", with `fullName`. You do not need to ask Ben about a new player's spelling:
+   use the form the sources agree on, and the Season update now recognises the same innings under a different spelling and skips
+   it, so a spelling difference can never create a duplicate row. Anything that fails is HELD: it is not added, and it goes in the email only if it could be a ToC
    (see step 7). Add at most 20 hundreds in one run; if there are more, add the first 20 and say so in the email.
    Items are these kinds only:
    - `add_innings`: a verified, finished hundred (`matchResult` is "live" if the Test is still on, otherwise win, loss, draw or
@@ -115,6 +117,14 @@ it. If you are unsure whether something is allowed, do not do it, and say so in 
 
    Nothing here needs a reply. If you disagree with a recommendation or want a ruling recorded, tell Claude in the app.
    ```
+   Under every hundred in CANNOT TELL YET add a line "Site shows: ..." with what `--site` prints for it. For hundreds of any
+   Test with no ball-by-ball record the site shows "No: a good ton" with the reason "without a ball-by-ball record we cannot say
+   the hundred saved it" and "medium confidence": that is the site's standing convention for partial evidence, not a ruling, so
+   say "the site shows a provisional No on partial evidence; the rules cannot decide without <the missing fact>". Never present
+   the site's provisional No and your "cannot tell yet" as a disagreement; present them as one position with its missing fact.
+   Rows already on the site (including everything Cricsheet supplied) are trusted: do not flag one as wrong unless two sources
+   you opened contradict its runs, balls or result. (Row #4635, Shadman Islam 105 off 234 v West Indies at Dhaka, was checked on
+   3 Dec 2026 and is correct.)
    The wording under each hundred comes from the script; do not make up a verdict yourself. Never call a hundred a ToC as a flat
    fact: it is "likely", and the site's own verdict comes later. If there is nothing to report at all, still send a two-line email.
 8. Finish with a two-line summary of what you added, pushed and sent. If anything failed (a source would not open, the push was
