@@ -78,15 +78,19 @@ export function scoreLevers(c, opponentCode) {
   return { matchImpact, conditions, clutchness, narrative, historicalWeight, perceivedGreatness };
 }
 
-export function writeStory(c) {
+/** The closing sentence of an automatic story: how the match ended. */
+export function outcomeSentence(c) {
   const team = NATIONS[c.country] || c.country;
+  return c.matchResult === 'win' ? `${team} went on to win the match.`
+    : c.matchResult === 'loss' ? `It wasn't enough: ${team} lost the match.`
+    : 'The match was drawn.';
+}
+
+export function writeStory(c) {
   const runs = `${c.runs}${c.notOut ? '*' : ''}`;
   const balls = c.balls ? ` off ${c.balls} balls` : '';
   const late = c.inningsNumber >= 3 ? ', in the second half of the match' : '';
-  const outcome = c.matchResult === 'win' ? `${team} went on to win the match.`
-    : c.matchResult === 'loss' ? `It wasn't enough: ${team} lost the match.`
-    : 'The match was drawn.';
-  return `${c.player} made ${runs}${balls} against ${c.opponent} at ${c.venue} in ${c.year}${late}. ${outcome}`;
+  return `${c.player} made ${runs}${balls} against ${c.opponent} at ${c.venue} in ${c.year}${late}. ${outcomeSentence(c)}`;
 }
 
 export function tagsFor(c) {

@@ -9,7 +9,7 @@ Live at [tonsofconsequence.com](https://tonsofconsequence.com).
 
 ## How it's built
 
-Next.js 14 (app router), deployed on Vercel from `main`. There is no database: the data lives in
+Next.js 16 (app router), deployed on Vercel from `main`. There is no database: the data lives in
 the repo and a deploy publishes it.
 
 - `src/data/sample.js` is the dataset, one row per innings (4,600+). The original rows came from
@@ -126,8 +126,6 @@ Architecture decisions are recorded in [`docs/adr/`](./docs/adr), and the projec
 
 ## Known follow-ups
 
-- No custom domain yet (`tonsofconsequence.com` was never connected in Vercel).
-- Next.js is on the last 14.2 patch. A move to a newer major version is worth doing deliberately.
-- Vercel still holds three unused environment variables (`CRON_SECRET` and the two `NEXT_PUBLIC_SUPABASE_*`
-  ones) from the retired database setup. They can be deleted.
-- Full names cover the 294 most prolific players. Others still show initials.
+- `adm-zip` (used only to unzip Cricsheet's own archive in the data scripts) has a security advisory whose fix is a
+  breaking 0.6 release; upgrade it deliberately.
+- About 130 hundreds still show initials rather than a full name (`src/data/player-names.js`).

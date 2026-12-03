@@ -11,6 +11,7 @@ export const NAME_ALIASES = {
   'L Tucker': 'LJ Tucker',
   'Nithish Kumar Reddy': 'K Nitish Kumar Reddy',
   'Dhruv Jurel': 'DC Jurel',
+  'MJ Ackerman': 'M Ackerman',
 };
 
 /** The dataset's spelling of a name from either source. */
