@@ -660,4 +660,6 @@ export const FINAL_OLDER_RULINGS = {
   3562: [1, "Rescued the innings", "His side trailed by 179 when the innings began. He made 20% of the team's 553. The team won by an innings and 41 runs. A slow grind at 42 runs per 100 balls.", "p"],
   301: [0, null, "He made 43% of the team's runs. On the facts we have, the match didn't hinge on it.", "p"],
   244: [0, null, "He made 47% of the team's runs. On the facts we have, the match didn't hinge on it.", "p"],
+  // Bardsley 164 v South Africa, Lord's 1912: Ben's ruling on the close call (1 Dec 2026). Score 50 against the bar of 45.
+  877: [1,"Carried the innings","He made 164, 42% of Australia's 390, in reply to South Africa's 263. Australia won by 10 wickets.","p"],
 };

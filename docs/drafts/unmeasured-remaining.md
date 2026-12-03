@@ -27,7 +27,6 @@ Total: 62 hundreds, 51 batters.
 | Keith Miller | 109 v West Indies, Kingston 1955 (id 3451) | result: win |
 | Neil Harvey | 167 v England, Melbourne 1958 (id 815) | result: win |
 | Neil Harvey | 133 v West Indies, Kingston 1955 (id 1905) | result: win |
-| Warren Bardsley | 164 v South Africa, Lord's 1912 (id 877) | result: unknown |
 | Warren Bardsley | 121 v South Africa, Manchester 1912 (id 2489) | result: unknown |
 | A Shrewsbury snr | 105* v Australia, Melbourne 1885 (id 3786) | result: win |
 | Abdul Razzaq | 110* v Bangladesh, Multan 2001 (id 3331) | result: win, Test 1 of 3, won by i264 |
