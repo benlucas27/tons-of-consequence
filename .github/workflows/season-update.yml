@@ -32,6 +32,13 @@ jobs:
       - name: Add new centuries and settle finished matches
         run: node scripts/add-new-centuries.mjs --write | tee update.log
 
+      # Career figures for the preset comparisons must move with the hundreds in the dataset, or the careers test fails
+      # (it did on 1 Dec 2026, when a new Pant hundred arrived). Same step as the monthly update; only needed when hundreds arrived.
+      - name: Refresh career figures for the preset comparisons
+        run: |
+          if git diff --quiet -- src/data/sample.js; then echo "No new hundreds: career figures left as they are."; exit 0; fi
+          node scripts/build-careers.mjs
+
       # Verdicts are only rebuilt when new hundreds arrived, and never published if an existing yes/no changes.
       - name: Refresh the Consequence Test verdicts
         run: |
