@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { fetchRecentCenturies, naturalKey, PIPELINE_FLOOR } from '../src/lib/cricsheet.js';
+import { sameInningsLoosely } from '../src/lib/naturalKey.js';
 import { scoreLevers, writeStory, tagsFor } from '../src/lib/heuristics.js';
 import { teamCodeFor } from '../src/lib/countries.js';
 import { canonicalPlayer } from '../src/data/name-aliases.js';
@@ -35,7 +36,15 @@ const existing = new Set(SAMPLE_CENTURIES.map(naturalKey));
 let nextId = SAMPLE_CENTURIES.reduce((m, c) => Math.max(m, c.id), 0) + 1;
 
 const candidates = (await fetchRecentCenturies({ since })).sort((a, b) => a.date.localeCompare(b.date));
-const fresh = candidates.filter((c) => !existing.has(naturalKey(c)));
+// An innings already on the site under a different spelling of the name (the weekly scan adds new players before Cricsheet has
+// them) is the same innings: skip it and say how to link the two, rather than adding a duplicate row.
+const spelledDifferently = [];
+const fresh = candidates.filter((c) => {
+  if (existing.has(naturalKey(c))) return false;
+  const twin = SAMPLE_CENTURIES.find((r) => sameInningsLoosely(r, c));
+  if (twin) { spelledDifferently.push({ c, twin }); return false; }
+  return true;
+});
 
 // Same one-line style as the rest of the file: unquoted keys, JSON values.
 const obj = (o) => '{' + Object.entries(o).map(([k, v]) =>
@@ -66,10 +75,11 @@ const rows = fresh.map((c) => {
 // Matches that were still being played when an innings was entered carry matchResult "live".
 // Once Cricsheet has the finished match, settle the result.
 const settled = SAMPLE_CENTURIES.filter((c) => c.matchResult === 'live')
-  .map((row) => ({ row, hit: candidates.find((x) => naturalKey(x) === naturalKey(row)) }))
+  .map((row) => ({ row, hit: candidates.find((x) => naturalKey(x) === naturalKey(row)) || candidates.find((x) => sameInningsLoosely(x, row)) }))
   .filter((x) => x.hit);
 
 console.log(`${candidates.length} centuries found, ${candidates.length - fresh.length} already in the dataset, ${rows.length} new.`);
+for (const { c, twin } of spelledDifferently) console.log(`  skipped: Cricsheet's "${c.player}" ${c.runs} v ${c.opponent} ${c.year} is already on the site as #${twin.id} "${twin.player}". To link the spellings, add '${c.player}': '${twin.player}' to src/data/name-aliases.js.`);
 for (const r of rows) console.log(`  ${r.year} ${r.player} ${r.runs}${r.notOut ? '*' : ''} v ${r.opponent}, ${r.venue} (${r.matchResult})`);
 for (const { row, hit } of settled) console.log(`  result now known: #${row.id} ${row.player} ${row.runs} v ${row.opponent} ${row.year} -> ${hit.matchResult} (worth a look at its Match Impact score)`);
 
