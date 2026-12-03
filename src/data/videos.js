@@ -12,7 +12,6 @@
 export const VIDEOS = {
   1142: { yt: 'wWWNIXXRY4I', kind: 'innings', embed: true, channel: 'Greatest Cricket Videos - Hall Of Fame', mins: 21, note: 'Extended highlights of the innings' },
   1823: { yt: 'HrIew7-4isI', kind: 'innings', embed: true, channel: 'England & Wales Cricket Board', mins: 5, note: 'Day 4 highlights: the innings that won the Test' },
-  413: { yt: 'x8kSHGhXJzw', kind: 'innings', embed: true, channel: 'Baroda Sports', mins: 4, note: 'Highlights, with the crowd on the field' },
   1075: { yt: 'un5qyh_eXCw', kind: 'innings', embed: true, channel: 'England & Wales Cricket Board', mins: 10, note: 'The game-saving 156, in the ECB\'s words' },
   1451: { yt: 'K7JlaKMRccI', kind: 'innings', embed: true, channel: 'England & Wales Cricket Board', mins: 5, note: 'Day 1 highlights of the innings' },
   124: { yt: '4zk_Ek4WW2s', kind: 'innings', embed: true, channel: 'Bibhuti Bhusan', mins: 9, note: 'Highlights of the innings' },
