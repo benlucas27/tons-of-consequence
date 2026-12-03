@@ -872,6 +872,7 @@ export const CONSEQUENCE = {
   874: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   875: [0,null,"He made 26% of the team's runs. On the facts we have, the match didn't hinge on it.","p"],
   876: [0,null,"He made 46% of the team's runs. On the facts we have, the match didn't hinge on it.","p"],
+  877: [1,"Carried the innings","He made 164, 42% of Australia's 390, in reply to South Africa's 263. Australia won by 10 wickets.","p"],
   878: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
   879: [0,null,"He made 40% of the team's runs. On the facts we have, the match didn't hinge on it.","p"],
   880: [1,"Carried the innings","The scores were level when the innings began. He made 33% of the team's 494. The team won by 226 runs. The series was still to be settled in this Test. A slow grind at 39 runs per 100 balls.","p"],
