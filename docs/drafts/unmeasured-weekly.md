@@ -167,3 +167,8 @@ nothing here relies on it. No source opened gives the score when any of these ba
 - **Proposed: no.** Moderate confidence. 31% of a total that doubled India's, in a comfortable win.
 
 Ruled 7 Dec 2026: Simpson, Prince and Shrewsbury yes; Razzaq and Valentine no.
+
+Ruled 7 Dec 2026 on the November lists (1, 9, 22 and 29 Nov). Yes: Lawry 119, Miandad 103*, Kirsten 102 and 133,
+Armstrong 121, Morris 100*, Greenidge 107, Harvey 167, Sobers 109*. No: Morris 206 (a dead rubber), Harvey 133 (won by
+9 wickets, not an innings), Greenidge 101, Vaughan 100, Gibbs 147, Horne 157. Left unmeasured: Edrich 103, Redpath 105,
+Reid 158* (score disputed).
