@@ -662,4 +662,10 @@ export const FINAL_OLDER_RULINGS = {
   244: [0, null, "He made 47% of the team's runs. On the facts we have, the match didn't hinge on it.", "p"],
   // Bardsley 164 v South Africa, Lord's 1912: Ben's ruling on the close call (1 Dec 2026). Score 50 against the bar of 45.
   877: [1,"Carried the innings","He made 164, 42% of Australia's 390, in reply to South Africa's 263. Australia won by 10 wickets.","p"],
+  // Ben's rulings on the weekly audit's five unmeasured hundreds, 7 Dec 2026 (sources in verdict-sources.js).
+  181: [1, "Set up the win", "Australia were 1-0 down with two Tests to play. He opened and made 225, adding 244 for the first wicket with Bill Lawry. Australia won by an innings and 9 runs to level the series.", "p"],
+  1687: [1, "Carried the innings", "He made 138, 33% of South Africa's 417, in reply to Pakistan's 313. South Africa won the first Test of the series by 7 wickets.", "p"],
+  3786: [1, "Set up the win", "The series was 2-2 going into the fifth and last Test. He made 105 not out, the top score in England's 386, in reply to Australia's 163. England won by an innings and 98 runs to take the series.", "p"],
+  3331: [0, null, "One of five hundreds in Pakistan's 546 for 3 declared, in reply to Bangladesh's 134. Pakistan won by an innings and 264 runs. The match didn't hinge on it.", "p"],
+  1771: [0, null, "He made 136, 31% of England's 438, in reply to India's 219. England won by 9 wickets. On the facts we have, the match didn't hinge on it.", "p"],
 };
