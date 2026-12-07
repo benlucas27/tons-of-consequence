@@ -105,14 +105,6 @@
   "why": "no match"
  },
  {
-  "player": "MJ Ackerman",
-  "country": "SA",
-  "hundreds": 2,
-  "proposal": "Marques Ackerman",
-  "why": "Test cricketer article, same surname and first initial",
-  "source": "https://en.wikipedia.org/wiki/Marques_Ackerman"
- },
- {
   "player": "KNM Fernando",
   "country": "SL",
   "hundreds": 1,
@@ -200,9 +192,8 @@
   "player": "ARS Silva",
   "country": "SL",
   "hundreds": 1,
-  "proposal": "Aravinda de Silva",
-  "why": "Test cricketer article, same surname and first initial",
-  "source": "https://en.wikipedia.org/wiki/Aravinda_de_Silva"
+  "proposal": null,
+  "why": "ambiguous: Ajit de Silva, Aravinda de Silva"
  },
  {
   "player": "AH Bakewell",

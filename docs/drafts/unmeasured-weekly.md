@@ -111,3 +111,59 @@ was opened or relied on, including ones that turned up in search results.
 
 Ben rules on these; nothing here changes the site's verdicts. The one dataset fix (Kelleway's Lord's
 result) is a plain correction, not a verdict call.
+
+---
+
+# Unmeasured hundreds researched this week (7 Dec 2026)
+
+The next 5 in leaderboard order that no earlier week covered. Facts come from Wikipedia pages opened this
+week (at least two per hundred). Cricket Country could not be reached (the address did not resolve), so
+nothing here relies on it. No source opened gives the score when any of these batters came in.
+
+## Bob Simpson, 225 v England, Adelaide, 1966 (id 181)
+- Fourth Test of five. Australia trailed 0-1 after losing the third Test by an innings and 93 runs.
+  Simpson and Bill Lawry (119) put on 244 for the first wicket. **Australia won by an innings and 9 runs**,
+  levelling the series; the fifth Test was drawn and Australia kept the Ashes.
+- Sources: [England in Australia 1965-66](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1965%E2%80%9366)
+  (results), [Bob Simpson](https://en.wikipedia.org/wiki/Bob_Simpson_(cricketer)) (225, the stand, the series),
+  [Bill Lawry](https://en.wikipedia.org/wiki/Bill_Lawry) (119, the stand, the series).
+- **Proposed: yes.** High confidence. A 244-run opening stand (law 9) set up the win that levelled a series
+  Australia trailed 0-1. Lawry's 119 (id 2644, proposed 1 Nov) is the same match: rule on the two together.
+
+## Ashwell Prince, 138 v Pakistan, Centurion, 2007 (id 1687)
+- First Test of three, 11-15 January 2007, series 0-0. Pakistan 313 and 302; South Africa 417 (Prince 138 off
+  214 balls, the top score) and 199/3. **South Africa won by 7 wickets.** They won the series 2-1.
+- Cricsheet's archive does not hold this match (it has the other two Tests), which is why it is unmeasured.
+- Sources: [Pakistan in South Africa 2006-07](https://en.wikipedia.org/wiki/Pakistani_cricket_team_in_South_Africa_in_2006%E2%80%9307)
+  (totals, result, series), [Ashwell Prince](https://en.wikipedia.org/wiki/Ashwell_Prince) (138 at Centurion).
+- **Proposed: yes.** Low confidence. He made a third of the 417 that turned 313 into a lead of 104, in a live
+  series. The score when he came in would settle it.
+
+## Arthur Shrewsbury, 105* v Australia, Melbourne, 1885 (id 3786; shown as "A Shrewsbury snr")
+- Fifth Test of five, 21-25 March 1885, series 2-2, so the decider. Australia 163 and 125; England 386
+  (Shrewsbury 105*, captain, the top score). **England won by an innings and 98 runs**, and the series 3-2.
+- Sources: [England in Australia 1884-85](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1884%E2%80%9385)
+  (totals, results), [Arthur Shrewsbury](https://en.wikipedia.org/wiki/Arthur_Shrewsbury) (the decider, "a
+  captain's innings"), [Test cricket 1884 to 1889](https://en.wikipedia.org/wiki/History_of_Test_cricket_from_1884_to_1889)
+  (2-2 going in, "a one-sided affair").
+- **Proposed: cannot tell.** A captain's hundred in a decider points to yes; 27% of the runs in a one-sided
+  innings win points to no.
+
+## Abdul Razzaq, 110* v Bangladesh, Multan, 2001 (id 3331)
+- First match of the 2001-02 Asian Test Championship. Bangladesh 134 and 148; Pakistan 546/3 declared, with
+  five centuries in the innings. **Pakistan won by an innings and 264 runs.**
+- Sources: [2001-02 Asian Test Championship](https://en.wikipedia.org/wiki/2001%E2%80%9302_Asian_Test_Championship)
+  (totals, the five centuries, result), [Saeed Anwar](https://en.wikipedia.org/wiki/Saeed_Anwar) (confirms the
+  result only).
+- **Proposed: no.** High confidence. One of five hundreds in the innings. Inzamam-ul-Haq retired hurt at
+  381/3 before Razzaq's unbroken 165 stand, so Pakistan already led by well over 200.
+
+## Bryan Valentine, 136 v India, Mumbai, 1933 (id 1771)
+- First Test of three, 15-18 December 1933, series 0-0. India 219 and 258; England 438 (Valentine 136 on debut,
+  the top score) and 40/1. **England won by 9 wickets**, and the series 2-0.
+- Sources: [England in India 1933-34](https://en.wikipedia.org/wiki/English_cricket_team_in_India_in_1933%E2%80%9334)
+  (totals, result), [Bryan Valentine](https://en.wikipedia.org/wiki/Bryan_Valentine) (136 on debut),
+  [Bombay Gymkhana](https://en.wikipedia.org/wiki/Bombay_Gymkhana) (the match's two centuries).
+- **Proposed: no.** Moderate confidence. 31% of a total that doubled India's, in a comfortable win.
+
+Ben rules on these; nothing here changes the site's verdicts.
