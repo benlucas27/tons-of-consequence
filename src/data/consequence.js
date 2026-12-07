@@ -4605,4 +4605,5 @@ export const CONSEQUENCE = {
   4652: [0,null,"A draw, and his side was never in danger of losing, so the hundred didn't save anything.","b"],
   4653: [0,null,"A draw, and his side was never in danger of losing, so the hundred didn't save anything.","b"],
   4655: [0,null,"His side already led by 205 when the innings began. He made 20% of the team's runs. The match didn't hinge on it: he came in at 5 for 296.","b"],
+  4656: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
 };
