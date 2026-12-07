@@ -28,13 +28,8 @@ Total: 62 hundreds, 51 batters.
 | Neil Harvey | 167 v England, Melbourne 1958 (id 815) | result: win |
 | Neil Harvey | 133 v West Indies, Kingston 1955 (id 1905) | result: win |
 | Warren Bardsley | 121 v South Africa, Manchester 1912 (id 2489) | result: unknown |
-| A Shrewsbury snr | 105* v Australia, Melbourne 1885 (id 3786) | result: win |
-| Abdul Razzaq | 110* v Bangladesh, Multan 2001 (id 3331) | result: win, Test 1 of 3, won by i264 |
-| Ashwell Prince | 138 v Pakistan, Centurion 2007 (id 1687) | result: win |
 | Aubrey Faulkner | 122* v Australia, Manchester 1912 (id 2409) | result: unknown |
 | Bill Lawry | 119 v England, Adelaide 1966 (id 2644) | result: win, Test 4 of 5 |
-| Bob Simpson | 225 v England, Adelaide 1966 (id 181) | result: win, Test 4 of 5 |
-| Bryan Valentine | 136 v India, Mumbai 1933 (id 1771) | result: unknown |
 | Dean Jones | 184* v England, Sydney 1987 (id 563) | result: win, Test 5 of 5, won by r55 |
 | Dudley Nourse | 103 v England, Durban 1939 (id 4066) | result: unknown |
 | Garry Sobers | 109* v Pakistan, Georgetown 1958 (id 3419) | result: win, Test 4 of 5, won by w8 |

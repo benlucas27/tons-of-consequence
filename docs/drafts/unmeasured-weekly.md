@@ -166,4 +166,4 @@ nothing here relies on it. No source opened gives the score when any of these ba
   [Bombay Gymkhana](https://en.wikipedia.org/wiki/Bombay_Gymkhana) (the match's two centuries).
 - **Proposed: no.** Moderate confidence. 31% of a total that doubled India's, in a comfortable win.
 
-Ben rules on these; nothing here changes the site's verdicts.
+Ruled 7 Dec 2026: Simpson, Prince and Shrewsbury yes; Razzaq and Valentine no.
