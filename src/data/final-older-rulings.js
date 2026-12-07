@@ -671,7 +671,7 @@ export const FINAL_OLDER_RULINGS = {
   // Ben's rulings on 15 hundreds from the November weekly audits, 7 Dec 2026 (sources in verdict-sources.js).
   2644: [1, "Set up the win", "Australia were 1-0 down with two Tests to play. He opened and made 119, adding 244 for the first wicket with Bob Simpson. Australia won by an innings and 9 runs to level the series.", "p"],
   4031: [1, "Chased it down", "Pakistan needed 227 to win. He made 103 not out, adding 212 for the third wicket with Mudassar Nazar, after 104 in the first innings. Pakistan won by 7 wickets.", "p"],
-  4253: [1, "Set up the win", "South Africa were 1-0 down. He opened and made 102 of the team's 428 in the first innings of the match. South Africa won by 329 runs to level the series.", "p"],
+  4253: [0, null, "He made 102, 24% of South Africa's 428, and a bigger hundred came in the same innings. South Africa won by 329 runs. On the facts we have, the match didn't hinge on it.", "p"],
   1914: [1, "Set up the win", "South Africa were 1-0 down in the series and led by 99 when the innings began. He opened and made 133, 36% of the team's 367 for 3 declared. South Africa won by 329 runs to level the series.", "p"],
   2490: [1, "Set up the win", "Australia trailed by 93 when the innings began. He made 121 of the team's 582. Australia won by 119 runs, and the Ashes with it.", "p"],
   4429: [1, "Set up the win", "Australia led by 103 when the innings began, on a sticky wicket. He made 100 not out, 39% of the team's 255 for 4 declared, in a double-century stand with Don Bradman. Australia won by 233 runs.", "p"],

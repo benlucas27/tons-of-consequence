@@ -4222,7 +4222,7 @@ export const CONSEQUENCE = {
   4250: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   4251: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
   4252: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
-  4253: [1,"Set up the win","South Africa were 1-0 down. He opened and made 102 of the team's 428 in the first innings of the match. South Africa won by 329 runs to level the series.","p"],
+  4253: [0,null,"He made 102, 24% of South Africa's 428, and a bigger hundred came in the same innings. South Africa won by 329 runs. On the facts we have, the match didn't hinge on it.","p"],
   4254: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
   4255: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   4256: [0,null,"He made 19% of the team's runs. The match didn't hinge on it: he came in at 0 for 0.","b"],
