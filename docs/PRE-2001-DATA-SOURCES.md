@@ -3,6 +3,9 @@
 Written 8 December 2026. All web pages were checked that day. Research only: nothing on the site has changed, nothing
 was bought, signed up for or sent, and nothing was bulk downloaded. This is not legal advice.
 
+**Decision, 9 December 2026: Ben chose not to send the note. Nothing changes on the site.** The research below is
+kept as written, for reference.
+
 ## The short version
 
 **One source stands out: the Test Match Database that Charles Davis, a Melbourne statistician, puts online for free.**
