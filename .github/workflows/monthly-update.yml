@@ -79,10 +79,9 @@ jobs:
           echo "published=true" >> "$GITHUB_OUTPUT"
 
       # New tons of consequence from this update go out as push notifications (OneSignal). Needs two repository secrets,
-      # ONESIGNAL_APP_ID and ONESIGNAL_API_KEY; without them it just says so. Never fails the run: the data is already live.
+      # ONESIGNAL_APP_ID and ONESIGNAL_API_KEY; without them it just says so. A rejected alert fails the run so it gets noticed; the data is already live.
       - name: Notify the app about new tons of consequence
         if: steps.publish.outputs.published == 'true'
-        continue-on-error: true
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}

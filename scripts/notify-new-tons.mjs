@@ -56,7 +56,11 @@ for (const p of pushes) {
       ...(p.inningsId ? { data: { inningsId: p.inningsId } } : {}),
     }),
   });
-  if (!res.ok) { failed++; console.error(`OneSignal said ${res.status}: ${(await res.text()).slice(0, 200)}`); }
+  const reply = await res.text();
+  // OneSignal can also answer 200 and create nothing, which shows up as a reply with no message id.
+  let id; try { id = JSON.parse(reply).id; } catch { /* not JSON */ }
+  if (!res.ok || !id) { failed++; console.error(`OneSignal said ${res.status}: ${reply.slice(0, 200)}`); }
 }
-// A failed notification must not undo the (already published) data update: report it but do not fail the run.
+// The data is already published by now, so failing here undoes nothing: it just makes the run show as failed.
 console.log(failed ? `${failed} of ${pushes.length} notifications failed.` : `Sent ${pushes.length} notification(s).`);
+if (failed) process.exitCode = 1;
