@@ -684,4 +684,6 @@ export const FINAL_OLDER_RULINGS = {
   4565: [0, null, "England already led by 266 when the innings began. He made 100 of the team's 301 for 6 declared, and another hundred came in the same innings. England won by 170 runs.", "p"],
   1345: [0, null, "He made 147, 25% of South Africa's 600 for 3 declared, and a bigger hundred came in the same innings. South Africa won by 9 wickets. On the facts we have, the match didn't hinge on it.", "p"],
   1052: [0, null, "He made 157, 34% of New Zealand's 460, in reply to Zimbabwe's 170. New Zealand won by an innings and 13 runs. On the facts we have, the match didn't hinge on it.", "p"],
+  // Ben's ruling, 10 Dec 2026. Ben confirmed the score is 158* (Wikipedia's tour page says 154*, a typo).
+  1012: [1, "Carried the innings", "The series was level. He made 158 not out, 35% of New Zealand's 451 for 9 declared, in reply to Pakistan's 169. New Zealand won by an innings and 99 runs.", "p"],
 };

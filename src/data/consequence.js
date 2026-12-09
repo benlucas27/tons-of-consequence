@@ -1010,6 +1010,7 @@ export const CONSEQUENCE = {
   1009: [0,null,"He made 36% of the team's runs. The match didn't hinge on it: he came in at 1 for 49.","b"],
   1010: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","b"],
   1011: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
+  1012: [1,"Carried the innings","The series was level. He made 158 not out, 35% of New Zealand's 451 for 9 declared, in reply to Pakistan's 169. New Zealand won by an innings and 99 runs.","p"],
   1013: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
   1014: [0,null,"A draw, and his side was never in danger of losing, so the hundred didn't save anything.","b"],
   1015: [1,"Carried the innings","In at 0 for 0, level. He made 55% of the team's 287, and no one else came close. The team won by 278 runs. He added 63 for the 10th wicket. He faced an elite attack. The rest of the team added only 129.","b"],
