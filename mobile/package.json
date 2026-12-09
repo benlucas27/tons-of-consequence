@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "npm run prepare-data && expo start",
+    "web": "npm run prepare-data && expo start --web --port 8081",
     "prepare-data": "node scripts/make-baseline.mjs",
     "eas-build-post-install": "npm run prepare-data"
   },

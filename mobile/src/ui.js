@@ -22,7 +22,7 @@ export const ChipRow = ({ children }) => (
 export function Button({ label, onPress, primary, style }) {
   return (
     <Pressable onPress={onPress} style={[s.btn, primary && s.btnPrimary, style]}>
-      <Text style={[s.btnText, primary && { color: C.bg }]}>{label}</Text>
+      <Text style={[s.btnText, primary && { color: C.onRed }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -61,7 +61,11 @@ export const TierTag = ({ score }) => {
 export function WeightBar({ order }) {
   return (
     <View style={s.wbar}>
-      {order.map((k, i) => <View key={k} style={{ flex: RANK_WEIGHTS[i], backgroundColor: LEVER_BY_KEY[k].hex }} />)}
+      {order.map((k, i) => (
+        <View key={k} style={[s.wseg, { flex: RANK_WEIGHTS[i], backgroundColor: LEVER_BY_KEY[k].hex }]}>
+          <Text style={s.wnum} maxFontSizeMultiplier={1.1}>{RANK_WEIGHTS[i]}</Text>
+        </View>
+      ))}
     </View>
   );
 }
@@ -95,9 +99,31 @@ export function Row({ left, title, sub, right, onPress, children }) {
   );
 }
 
+// Text is capped to a readable column, so pages do not stretch edge to edge on iPad.
+export const COLUMN = { width: '100%', maxWidth: 720, alignSelf: 'center' };
+
 export const Screen = ({ children, scroll = true, style }) => (scroll
-  ? <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={[{ padding: 16, gap: 12, paddingBottom: 40 }, style]} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+  ? <ScrollView style={{ flex: 1, backgroundColor: C.bg }} contentContainerStyle={[{ padding: 16, gap: 12, paddingBottom: 40 }, COLUMN, style]} keyboardShouldPersistTaps="handled">{children}</ScrollView>
   : <View style={[{ flex: 1, backgroundColor: C.bg }, style]}>{children}</View>);
+
+/** The heading at the top of a main page, as on the website. */
+export const PageTitle = ({ children, lede }) => (
+  <View style={{ gap: 6 }}>
+    <Text style={s.page} accessibilityRole="header">{children}</Text>
+    {lede ? <Text style={s.p}>{lede}</Text> : null}
+  </View>
+);
+
+/** A joined set of choices where exactly one is on (the website's view tabs). */
+export const Segmented = ({ options, value, onChange }) => (
+  <View style={s.seg}>
+    {options.map(([key, label]) => (
+      <Pressable key={key} onPress={() => onChange(key)} style={[s.segItem, value === key && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: value === key }}>
+        <Text style={[s.segText, value === key && { color: C.ink }]} numberOfLines={1} adjustsFontSizeToFit>{label}</Text>
+      </Pressable>
+    ))}
+  </View>
+);
 
 export const LeverBar = ({ k, value, points, weight }) => {
   const l = LEVER_BY_KEY[k];
@@ -119,13 +145,13 @@ export const LeverBar = ({ k, value, points, weight }) => {
 export { LEVERS };
 
 const s = StyleSheet.create({
-  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1, borderColor: C.line },
-  chipOn: { backgroundColor: C.gold, borderColor: C.gold },
-  chipText: { color: C.soft, fontFamily: F.uiMed, fontSize: 13 },
-  chipTextOn: { color: C.bg },
-  btn: { paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10, borderWidth: 1, borderColor: C.line, alignItems: 'center', backgroundColor: C.panel },
-  btnPrimary: { backgroundColor: C.gold, borderColor: C.gold },
-  btnText: { color: C.ink, fontFamily: F.uiMed, fontSize: 15 },
+  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 6, borderWidth: 1, borderColor: C.line },
+  chipOn: { backgroundColor: C.ink, borderColor: C.ink },
+  chipText: { color: C.soft, fontFamily: F.uiMed, fontSize: 14 },
+  chipTextOn: { color: C.bg, fontFamily: F.uiSemi },
+  btn: { paddingVertical: 12, paddingHorizontal: 16, borderRadius: 8, borderWidth: 1, borderColor: C.line, alignItems: 'center', backgroundColor: C.panel2 },
+  btnPrimary: { backgroundColor: C.red, borderColor: C.red },
+  btnText: { color: C.ink, fontFamily: F.uiSemi, fontSize: 15 },
   h: { color: C.ink, fontFamily: F.displayBold, fontSize: 28 },
   p: { color: C.soft, fontFamily: F.ui, fontSize: 16, lineHeight: 23 },
   small: { color: C.mute, fontFamily: F.ui, fontSize: 13, lineHeight: 18 },
@@ -139,7 +165,14 @@ const s = StyleSheet.create({
   stampTop: { color: C.gold, fontFamily: F.displayBold, fontSize: 10, letterSpacing: 2 },
   stampMid: { color: C.gold, fontFamily: F.displayBold, fontSize: 30, lineHeight: 32 },
   tier: { fontFamily: F.displayBold, fontSize: 12, letterSpacing: 2, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 3, alignSelf: 'flex-start' },
-  wbar: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden' },
+  wbar: { flexDirection: 'row', height: 28, gap: 3 },
+  wseg: { borderRadius: 4, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  wnum: { color: '#08150d', fontFamily: F.displayBold, fontSize: 15 },
+  page: { color: C.ink, fontFamily: F.displayBold, fontSize: 32, lineHeight: 34, textTransform: 'uppercase', letterSpacing: 0.5 },
+  seg: { flexDirection: 'row', borderWidth: 1, borderColor: C.line, borderRadius: 8, padding: 3, gap: 2 },
+  segItem: { flex: 1, minHeight: 36, paddingHorizontal: 6, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  segOn: { backgroundColor: C.panel2 },
+  segText: { color: C.soft, fontFamily: F.uiSemi, fontSize: 13 },
   legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 6 },
   legItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   dot: { width: 9, height: 9, borderRadius: 5 },

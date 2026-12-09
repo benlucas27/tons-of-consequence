@@ -127,7 +127,7 @@ export default function Innings({ route, navigation }) {
 }
 
 const s = StyleSheet.create({
-  runs: { color: C.ink, fontFamily: F.displayBold, fontSize: 64, lineHeight: 68 },
+  runs: { color: C.red, fontFamily: F.displayBold, fontSize: 64, lineHeight: 68 },
   balls: { color: C.mute, fontFamily: F.ui, fontSize: 16, paddingBottom: 10 },
   scoreCard: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: C.panel, borderRadius: 12, padding: 14 },
   big: { color: C.gold, fontFamily: F.displayBold, fontSize: 56 },

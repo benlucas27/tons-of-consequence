@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import { Text } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DarkTheme, createNavigationContainerRef } from '@react-navigation/native';
 import { startPush, offerAlerts } from './push';
@@ -20,25 +19,26 @@ import Womens from './screens/Womens';
 import HelloCricket from './screens/HelloCricket';
 import About from './screens/About';
 import ShareHost from './ShareHost';
-import { C, F } from './theme';
+import { BrandHeader, StackHeader, NavBar } from './brand';
+import { useLayout } from './layout';
+import { C } from './theme';
 
 const navRef = createNavigationContainerRef();
 const linking = { prefixes: ['tonsofconsequence://'], config: { screens: { Innings: 'innings/:id' } } };
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 const theme = { ...DarkTheme, colors: { ...DarkTheme.colors, background: C.bg, card: C.panel, border: C.line, text: C.ink, primary: C.gold } };
-const header = { headerStyle: { backgroundColor: C.bg }, headerTitleStyle: { fontFamily: F.displayBold, fontSize: 22 }, headerTintColor: C.gold, headerBackTitle: 'Back' };
-
-const icon = (glyph) => ({ color }) => <Text style={{ color, fontSize: 18 }}>{glyph}</Text>;
-
 function Tabs() {
+  const { wide } = useLayout();
   return (
-    <Tab.Navigator screenOptions={{ ...header, tabBarActiveTintColor: C.gold, tabBarInactiveTintColor: C.mute, tabBarLabelStyle: { fontFamily: F.uiMed } }}>
-      <Tab.Screen name="Rankings" component={Rankings} options={{ title: 'RANKINGS', tabBarLabel: 'Rankings', tabBarIcon: icon('★') }} />
-      <Tab.Screen name="ToCs" component={Leaderboard} options={{ title: 'TONS OF CONSEQUENCE', tabBarLabel: 'ToCs', tabBarIcon: icon('◉') }} />
-      <Tab.Screen name="Compare" component={Compare} options={{ title: 'COMPARE', tabBarLabel: 'Compare', tabBarIcon: icon('⇄') }} />
-      <Tab.Screen name="Ask" component={Ask} options={{ title: 'ASK THE RANKINGS', tabBarLabel: 'Ask', tabBarIcon: icon('?') }} />
-      <Tab.Screen name="More" component={More} options={{ title: 'MORE', tabBarLabel: 'More', tabBarIcon: icon('⋯') }} />
+    <Tab.Navigator
+      tabBar={(props) => <NavBar {...props} top={wide} />}
+      screenOptions={{ tabBarPosition: wide ? 'top' : 'bottom', headerShown: !wide, header: () => <BrandHeader /> }}>
+      <Tab.Screen name="Rankings" component={Rankings} options={{ tabBarLabel: 'Rankings' }} />
+      <Tab.Screen name="ToCs" component={Leaderboard} options={{ tabBarLabel: 'ToCs' }} />
+      <Tab.Screen name="Compare" component={Compare} options={{ tabBarLabel: 'Compare' }} />
+      <Tab.Screen name="Ask" component={Ask} options={{ tabBarLabel: 'Ask' }} />
+      <Tab.Screen name="More" component={More} options={{ tabBarLabel: 'More' }} />
     </Tab.Navigator>
   );
 }
@@ -57,7 +57,7 @@ export default function App({ feedVersion, feedSource, counts }) {
       <FeedInfo.Provider value={{ feedVersion, feedSource, counts }}>
         <WeightingProvider>
           <NavigationContainer theme={theme} ref={navRef} linking={linking}>
-            <Stack.Navigator screenOptions={header}>
+            <Stack.Navigator screenOptions={{ header: (props) => <StackHeader {...props} /> }}>
               <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
               <Stack.Screen name="Innings" component={Innings} options={{ title: 'THE INNINGS' }} />
               <Stack.Screen name="Batter" component={Batter} options={{ title: 'BATTER' }} />

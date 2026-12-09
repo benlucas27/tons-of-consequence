@@ -75,3 +75,13 @@ export async function turnAlertsOff() {
   if (!os) return;
   try { os.User.pushSubscription.optOut(); } catch (e) { /* ignore */ }
 }
+
+/** Sets OneSignal tags: `on` is a list of tag names to set to "1", `off` a list to remove. Quietly does nothing in Expo Go. */
+export function setTags(on = [], off = []) {
+  const os = load();
+  if (!os) return;
+  try {
+    if (on.length) os.User.addTags(Object.fromEntries(on.map((k) => [k, '1'])));
+    if (off.length) os.User.removeTags(off);
+  } catch (e) { /* ignore */ }
+}

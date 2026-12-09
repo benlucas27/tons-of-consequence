@@ -8,7 +8,7 @@ import { fmt1, context, runsText } from '../../../src/lib/format';
 import { weightQuery } from '../../../src/lib/scoring';
 import { useWeighting } from '../weighting';
 import { shareCard } from '../share';
-import { Screen, H, P, Small, SectionTitle, Chip, ChipRow, Button, TierTag, BiasNote, WeightBar } from '../ui';
+import { Screen, P, Small, SectionTitle, Chip, ChipRow, Button, TierTag, BiasNote, WeightBar, PageTitle, Segmented, COLUMN } from '../ui';
 import { C, F } from '../theme';
 
 const PAIRS = [
@@ -23,13 +23,13 @@ function PickerModal({ visible, onClose, onPick, otherId }) {
   const [text, setText] = useState('');
   const hits = useMemo(() => searchInnings(text, order, 12, bias).filter((c) => c.id !== otherId), [text, order, bias, otherId]);
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: 56 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 12 }}>
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+      <View style={{ flex: 1, backgroundColor: C.bg, paddingTop: 12 }}>
+        <View style={[{ flexDirection: 'row', alignItems: 'center', paddingRight: 12 }, COLUMN]}>
           <TextInput autoFocus style={[s.input, { flex: 1 }]} value={text} onChangeText={setText} placeholder="Find an innings: Lara 153, Smith Ashes…" placeholderTextColor={C.mute} autoCorrect={false} />
           <Text style={s.cancel} onPress={onClose}>Cancel</Text>
         </View>
-        <FlatList data={hits} keyExtractor={(c) => String(c.id)} keyboardShouldPersistTaps="handled" renderItem={({ item }) => (
+        <FlatList contentContainerStyle={COLUMN} data={hits} keyExtractor={(c) => String(c.id)} keyboardShouldPersistTaps="handled" renderItem={({ item }) => (
           <Pressable style={s.hit} onPress={() => { onPick(item.id); setText(''); onClose(); }}>
             <View style={{ flex: 1 }}><Text style={s.hitName}>{item.name} {runsText(item)}</Text><Small>{context(item)}</Small></View>
             <Text style={s.hitScore}>{fmt1(item.toc)}</Text>
@@ -139,10 +139,8 @@ export default function Compare({ route }) {
   const examples = useMemo(() => PAIRS.map(([x, y]) => [findInnings(...x), findInnings(...y)]).filter(([x, y]) => x && y), []);
   return (
     <Screen>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Chip label="Two innings" on={mode === 'innings'} onPress={() => setMode('innings')} />
-        <Chip label="Career presets" on={mode === 'careers'} onPress={() => setMode('careers')} />
-      </View>
+      <PageTitle>Compare</PageTitle>
+      <Segmented options={[['innings', 'Two innings'], ['careers', 'Career presets']]} value={mode} onChange={setMode} />
       <WeightBar order={order} />
       <BiasNote bias={bias} />
       {mode === 'careers' ? <Careers /> : (
@@ -177,7 +175,7 @@ const s = StyleSheet.create({
   slot: { flex: 1, backgroundColor: C.panel, borderRadius: 12, padding: 12, gap: 4, minHeight: 130 },
   slotName: { color: C.ink, fontFamily: F.displayBold, fontSize: 20 },
   slotScore: { color: C.gold, fontFamily: F.displayBold, fontSize: 36 },
-  slotEmpty: { color: C.gold, fontFamily: F.uiMed, marginTop: 20 },
+  slotEmpty: { color: C.red, fontFamily: F.uiMed, marginTop: 20 },
   presets: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pchip: { borderWidth: 1, borderColor: C.line, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
   pname: { color: C.mute, fontFamily: F.ui, fontSize: 11 },
