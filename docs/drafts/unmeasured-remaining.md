@@ -31,7 +31,6 @@ Total: 62 hundreds, 51 batters.
 | Javed Burki | 140 v England, Dhaka 1962 (id 1587) | result: unknown |
 | Jim Burke | 101* v England, Adelaide 1951 (id 4296) | result: win, Test 4 of 5 |
 | John Edrich | 103 v Australia, Sydney 1966 (id 4077) | result: win, Test 3 of 5 |
-| John Fulton Reid | 158* v Pakistan, Auckland 1985 (id 1012) | result: win, Test 2 of 3, won by i99 |
 | Justin Langer | 116 v South Africa, Adelaide 2001 (id 2896) | result: win, Test 1 of 3, won by r246 |
 | Keith Fletcher | 146 v Australia, Melbourne 1975 (id 1375) | result: unknown |
 | Mike Denness | 188 v Australia, Melbourne 1975 (id 526) | result: unknown |
