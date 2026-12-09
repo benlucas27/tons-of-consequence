@@ -49,6 +49,13 @@ cricket,test cricket,centuries,hundreds,tons,ashes,batting,rankings,bradman,smit
 
 (98 characters. Do not repeat words from the name/subtitle: Apple already indexes those.)
 
+## What's new in 1.1.0 (paste into App Store Connect > the 1.1.0 version > What's New)
+A fresh look that matches tonsofconsequence.com, with a proper header and sharper rankings. Now works on iPad, with the list and the innings side by side.
+
+If live alerts are switched on before release (see docs/LIVE-ALERTS.md), add: "New: live alerts during Australia's home Test series. Choose wickets, milestones, team totals and partnerships under More."
+Leave that line out if the server side is not on yet: the switches would do nothing.
+For Apple's reviewer (App Review notes): live Test alerts are opt-in under More, use the same standard iOS notification permission, and need no sign-in.
+
 ## What's new (first version)
 First release: every Test hundred ranked, the ToC leaderboard, compare, ask the rankings, the Pub Test, women's Tests and alerts.
 
