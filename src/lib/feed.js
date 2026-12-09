@@ -24,6 +24,7 @@ import * as verdictSources from '../data/verdict-sources.js';
 import * as videos from '../data/videos.js';
 import * as wherePlayed from '../data/where-played.js';
 import * as womensHundreds from '../data/womens-hundreds.js';
+import * as womensSources from '../data/womens-sources.js';
 
 export const FEED_SCHEMA = 1;
 
@@ -34,7 +35,7 @@ const FILES = {
   'night-watchman': nightWatchman, 'player-names': playerNames, 'press-references': pressReferences,
   'reference-points': referencePoints, sample, 'series-sources': seriesSources, 'story-sources': storySources,
   'the-don': theDon, 'ton-ids': tonIds, 'verdict-sources': verdictSources, videos, 'where-played': wherePlayed,
-  'womens-hundreds': womensHundreds,
+  'womens-hundreds': womensHundreds, 'womens-sources': womensSources,
 };
 
 /** Each file's data exports (functions are left out: the app has its own; a Set travels as {"$set": [...]}). */

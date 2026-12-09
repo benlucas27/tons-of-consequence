@@ -8,11 +8,17 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0b1c13",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.tonsofconsequence.app",
       "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationPortraitUpsideDown",
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
         "NSLocationWhenInUseUsageDescription": "Tons of Consequence does not use your location. This line is only here because a notification library mentions it."
       }
     },

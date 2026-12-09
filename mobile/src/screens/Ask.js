@@ -3,32 +3,20 @@ import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import { answer, EXAMPLE_QUESTIONS } from '../../../src/lib/ask';
 import { movementOf } from '../../../src/lib/dataset';
 import { DEFAULT_ORDER, sameOrder } from '../../../src/lib/scoring';
-import { runsText, fmt1 } from '../../../src/lib/format';
-import { verdictOf } from '../../../src/lib/consequence';
+import { fmt1 } from '../../../src/lib/format';
 import { useWeighting } from '../weighting';
-import { Screen, H, P, Small, SectionTitle, Button, BiasNote, TocMark } from '../ui';
+import InningsRow from '../InningsRow';
+import { Screen, H, P, Small, SectionTitle, Button, BiasNote, PageTitle } from '../ui';
 import { C, F } from '../theme';
 
 function Rows({ items, order, bias, numbered, navigation }) {
   const isDefault = sameOrder(order, DEFAULT_ORDER) && !bias;
-  return items.map((c, i) => {
-    const mv = isDefault ? 0 : movementOf(c);
-    const v = verdictOf(c.id);
-    return (
-      <Pressable key={c.id} style={s.row} onPress={() => navigation.navigate('Innings', { id: c.id })}>
-        <Text style={s.rank}>{numbered ? c.rank : i + 1}</Text>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Text style={s.name}>{c.name} · {runsText(c)}</Text>
-          <Text style={s.sub}>v {c.opponent} · {c.venue ? `${c.venue} · ` : ''}{c.year}</Text>
-          {v && v.passes ? <TocMark /> : null}
-        </View>
-        <View style={{ alignItems: 'flex-end' }}>
-          <Text style={s.score}>{fmt1(c.toc)}</Text>
-          {Math.abs(mv) >= 3 ? <Text style={{ color: mv > 0 ? C.green : C.red, fontFamily: F.uiMed, fontSize: 12 }}>{mv > 0 ? '▲' : '▼'} {Math.abs(mv)}</Text> : null}
-        </View>
-      </Pressable>
-    );
-  });
+  const openInnings = (id) => navigation.navigate('Innings', { id });
+  return (
+    <View style={{ marginHorizontal: -16 }}>
+      {items.map((c, i) => <InningsRow key={c.id} c={c} position={numbered ? c.rank : i + 1} move={isDefault ? 0 : movementOf(c)} onPress={openInnings} />)}
+    </View>
+  );
 }
 
 const Career = ({ career }) => (
@@ -49,7 +37,7 @@ export default function Ask({ navigation }) {
   const rowProps = result ? { order: result.order, bias: result.bias, navigation } : null;
   return (
     <Screen>
-      <P>Ask a question about any Test century. Names, countries, grounds, years, scores and what you care about are all fair game.</P>
+      <PageTitle lede="Ask a question about any Test century. Names, countries, grounds, years, scores and what you care about are all fair game.">Ask the rankings</PageTitle>
       <View style={s.box}>
         <TextInput style={s.input} value={text} onChangeText={setText} placeholder="Who has the better hundred, Ponting or Smith?" placeholderTextColor={C.mute} returnKeyType="search" onSubmitEditing={() => run()} autoCorrect={false} />
         <Pressable style={s.go} onPress={() => run()}><Text style={s.goText}>Ask</Text></Pressable>
@@ -99,15 +87,10 @@ export default function Ask({ navigation }) {
 const s = StyleSheet.create({
   box: { flexDirection: 'row', gap: 8 },
   input: { flex: 1, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 10, backgroundColor: C.panel, borderColor: C.line, borderWidth: 1, color: C.ink, fontFamily: F.ui, fontSize: 16 },
-  go: { backgroundColor: C.gold, borderRadius: 10, paddingHorizontal: 18, justifyContent: 'center' },
-  goText: { color: C.bg, fontFamily: F.uiMed, fontSize: 16 },
+  go: { backgroundColor: C.red, borderRadius: 10, paddingHorizontal: 18, justifyContent: 'center' },
+  goText: { color: C.onRed, fontFamily: F.uiSemi, fontSize: 16 },
   eg: { backgroundColor: C.panel, borderRadius: 10, padding: 14 },
   egText: { color: C.ink, fontFamily: F.uiMed, fontSize: 15 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, gap: 10 },
-  rank: { width: 38, color: C.mute, fontFamily: F.display, fontSize: 18 },
-  name: { color: C.ink, fontFamily: F.displayBold, fontSize: 19 },
-  sub: { color: C.mute, fontFamily: F.ui, fontSize: 12 },
-  score: { color: C.gold, fontFamily: F.displayBold, fontSize: 24 },
   career: { flexDirection: 'row', backgroundColor: C.panel, borderRadius: 10, padding: 12 },
   cv: { color: C.gold, fontFamily: F.displayBold, fontSize: 22 },
 });

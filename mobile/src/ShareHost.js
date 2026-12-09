@@ -29,7 +29,7 @@ export default function ShareHost() {
 
 const s = StyleSheet.create({
   back: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.bg, borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 20, gap: 12, alignItems: 'center', borderTopWidth: 1, borderColor: C.line },
+  sheet: { width: '100%', maxWidth: 560, alignSelf: 'center', backgroundColor: C.bg, borderTopLeftRadius: 18, borderTopRightRadius: 18, padding: 20, gap: 12, alignItems: 'center', borderTopWidth: 1, borderColor: C.line },
   title: { color: C.ink, fontFamily: F.displayBold, fontSize: 24 },
   err: { color: C.soft, fontFamily: F.ui, fontSize: 15, textAlign: 'center' },
 });
