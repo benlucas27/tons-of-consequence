@@ -3803,6 +3803,7 @@ export const CONSEQUENCE = {
   3821: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   3822: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   3823: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
+  3824: [0,null,"He made 105 in Australia's second innings, and a bigger hundred (Greg Chappell's 144) came in the same innings. Australia won by 171 runs and took back the Ashes. On the facts we have, the match didn't hinge on it.","p"],
   3825: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   3826: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
   3827: [0,null,"He made 33% of the team's runs. On the facts we have, the match didn't hinge on it.","p"],

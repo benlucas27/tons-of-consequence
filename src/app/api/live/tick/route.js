@@ -22,9 +22,13 @@ export async function GET(req) {
 
   const cap = Number(process.env.LIVE_DAILY_BUDGET) || 90;
   try {
-    return json(await runTick({ store, provider: cricketData(cd, budgetedFetch(() => store.spend(cap))), sender: oneSignal(appId, osKey) }));
+    const result = await runTick({ store, provider: cricketData(cd, budgetedFetch(() => store.spend(cap))), sender: oneSignal(appId, osKey) });
+    console.log('live tick', JSON.stringify(result)); // the only record of what each check did: see Vercel > Logs
+    return json(result);
   } catch (e) {
-    return json({ status: 'error', message: String(e.message || e).slice(0, 200) }, 502);
+    const message = String(e.message || e).slice(0, 200);
+    console.error('live tick failed', message);
+    return json({ status: 'error', message }, 502);
   }
 }
 

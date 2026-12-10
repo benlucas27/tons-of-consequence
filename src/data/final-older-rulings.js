@@ -686,4 +686,6 @@ export const FINAL_OLDER_RULINGS = {
   1052: [0, null, "He made 157, 34% of New Zealand's 460, in reply to Zimbabwe's 170. New Zealand won by an innings and 13 runs. On the facts we have, the match didn't hinge on it.", "p"],
   // Ben's ruling, 10 Dec 2026. Ben confirmed the score is 158* (Wikipedia's tour page says 154*, a typo).
   1012: [1, "Carried the innings", "The series was level. He made 158 not out, 35% of New Zealand's 451 for 9 declared, in reply to Pakistan's 169. New Zealand won by an innings and 99 runs.", "p"],
+  // Ben's ruling, 10 Dec 2026.
+  3824: [0, null, "He made 105 in Australia's second innings, and a bigger hundred (Greg Chappell's 144) came in the same innings. Australia won by 171 runs and took back the Ashes. On the facts we have, the match didn't hinge on it.", "p"],
 };

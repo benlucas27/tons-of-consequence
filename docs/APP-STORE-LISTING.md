@@ -56,6 +56,11 @@ If live alerts are switched on before release (see docs/LIVE-ALERTS.md), add: "N
 Leave that line out if the server side is not on yet: the switches would do nothing.
 For Apple's reviewer (App Review notes): live Test alerts are opt-in under More, use the same standard iOS notification permission, and need no sign-in.
 
+## What's new in the next version (draft)
+Use the alerts line only once alerts have arrived on a phone during a real Test.
+
+"New: live alerts during Australia's home Test series. Turn them on under More and choose wickets, milestones, team totals, partnerships and results. They show on your Apple Watch too."
+
 ## What's new (first version)
 First release: every Test hundred ranked, the ToC leaderboard, compare, ask the rankings, the Pub Test, women's Tests and alerts.
 

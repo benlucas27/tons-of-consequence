@@ -290,6 +290,29 @@ test('the daily cap stops requests before they are made, and the key never appea
   await assert.rejects(() => cricketData('SECRETKEY', async () => ({ ok: false, status: 500, json: async () => ({}) })).snapshot('abc'), (e) => !/SECRETKEY/.test(e.message));
 });
 
+test('a Test listed after the first 25 matches is found on a later page', async () => {
+  const offsets = [];
+  const other = Array.from({ length: 25 }, (_, i) => ({ id: `t20-${i}`, matchType: 't20', teams: ['A', 'B'], dateTimeGMT: '2026-12-09T08:00:00' }));
+  const ours = { id: 'yes', matchType: 'test', teams: ['Australia', 'New Zealand'], dateTimeGMT: '2026-12-09T02:20:00' };
+  const fetchImpl = async (url) => {
+    const offset = new URL(url).searchParams.get('offset');
+    offsets.push(offset);
+    return { ok: true, status: 200, json: async () => ({ status: 'success', info: { totalRows: 26 }, data: offset === '0' ? other : [ours] }) };
+  };
+  assert.equal(await cricketData('KEY', fetchImpl).findMatchId({ teams: ['Australia', 'New Zealand'], firstBall: '2026-12-09T02:20:00Z' }), 'yes');
+  assert.deepEqual(offsets, ['0', '25']);
+});
+
+test('when the Test is not listed, the search stops at the last page and says what it saw, without the key', async () => {
+  let made = 0;
+  const lines = [];
+  const fetchImpl = async () => { made++; return { ok: true, status: 200, json: async () => ({ status: 'success', info: { totalRows: 1 }, data: [{ id: 'x', name: 'India vs England', matchType: 'test', teams: ['India', 'England'], dateTimeGMT: '2026-12-09T04:00:00' }] }) }; };
+  assert.equal(await cricketData('SECRETKEY', fetchImpl, (l) => lines.push(l)).findMatchId({ teams: ['Australia', 'New Zealand'], firstBall: '2026-12-09T02:20:00Z' }), null);
+  assert.equal(made, 1);
+  assert.match(lines[0], /among 1 current matches\. Closest: India vs England/);
+  assert.doesNotMatch(lines.join(), /SECRETKEY/);
+});
+
 // ---- the provider's wording
 
 const raw = { status: 'success', data: { id: 'abc', name: 'Australia vs New Zealand, 1st Test', teams: ['Australia', 'New Zealand'], status: 'Day 1: Australia 2/150', matchType: 'test',
