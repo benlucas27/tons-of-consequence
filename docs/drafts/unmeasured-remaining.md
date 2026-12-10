@@ -25,7 +25,6 @@ Total: 62 hundreds, 51 batters.
 | Dudley Nourse | 103 v England, Durban 1939 (id 4066) | result: unknown |
 | Geoff Pullar | 165 v Pakistan, Dhaka 1962 (id 859) | result: unknown |
 | Gordon White | 147 v England, Johannesburg 1906 (id 1337) | result: win, Test 1 of 3, won by w1 |
-| Ian Redpath | 105 v England, Sydney 1975 (id 3824) | result: win, Test 4 of 6 |
 | Jack Fingleton | 136 v England, Melbourne 1937 (id 1772) | result: win |
 | Jack Hobbs | 107 v Australia, Lord's 1912 (id 3627) | result: unknown |
 | Javed Burki | 140 v England, Dhaka 1962 (id 1587) | result: unknown |

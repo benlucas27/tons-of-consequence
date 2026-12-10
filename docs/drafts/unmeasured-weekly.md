@@ -176,3 +176,5 @@ Reid 158* (score disputed).
 Changed 8 Dec 2026: Kirsten 102 is a no (Hudson made 146 in the same innings).
 
 Ruled 10 Dec 2026: Reid 158* (id 1012) is a ToC. Ben confirmed the score is 158*; Wikipedia's tour page gives 154*, which is wrong.
+
+Ruled 10 Dec 2026: Redpath 105 (id 3824) is a no (Chappell made 144 in the same innings).
