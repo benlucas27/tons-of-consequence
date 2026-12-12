@@ -1,4 +1,4 @@
-/** Women's Test hundreds (121, 1935 to July 2026) with verdicts under the 13 laws.
+/** Women's Test hundreds (122, 1935 to December 2026) with verdicts under the 13 laws.
  * [no, batter, runs, team, opponent, date, ground, result, 1 if a ton of consequence else 0, reason, evidence (b ball-by-ball, r result and match reports)].
  * Source list: Wikipedia, List of centuries in women's Test cricket. */
 export const WOMENS_HUNDREDS = [
@@ -123,4 +123,5 @@ export const WOMENS_HUNDREDS = [
   [119,"Beth Mooney","106","Australia","England","2025-01-30","Melbourne Cricket Ground, Melbourne","win",0,"Australia won. Came in at 3 for 170, leading by 0, and made 24% of the team's 440.","b"],
   [120,"Annabel Sutherland","129","Australia","India","2026-03-06","WACA Ground, Perth","win",1,"Australia won. Came in at 3 for 58, trailing by 140, and made 40% of the team's 323.","b"],
   [121,"Yastika Bhatia","113","India","England","2026-07-10","Lord's, London","win",0,"India won. Came in at 1 for 88, leading by 203, and made 33% of the team's 341.","b"],
+  [122,"Harmanpreet Kaur","131","India","South Africa","2026-12-09","St George's Park, Gqeberha","draw",0,"The match was drawn, and a draw only counts when the ball-by-ball record shows the hundred saved it.","r"],
 ];
