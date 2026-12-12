@@ -178,3 +178,70 @@ Changed 8 Dec 2026: Kirsten 102 is a no (Hudson made 146 in the same innings).
 Ruled 10 Dec 2026: Reid 158* (id 1012) is a ToC. Ben confirmed the score is 158*; Wikipedia's tour page gives 154*, which is wrong.
 
 Ruled 10 Dec 2026: Redpath 105 (id 3824) is a no (Chappell made 144 in the same innings).
+
+---
+
+# Unmeasured hundreds researched this week (13 Dec 2026)
+
+Every batter with at least one ToC now has every hundred measured except Edrich 103 (id 4077), which Ben left
+unmeasured on 7 Dec. So this week moves down the leaderboard to batters who have measured hundreds but no ToC
+yet, in the leaderboard's order (alphabetical among them): Colin McDonald x3, Dean Jones, Doug Walters. None of
+these was researched in an earlier week (they appear only in the 20 Oct table in unmeasured-remaining.md).
+
+Sources are Wikipedia only (tour pages, series pages and player articles). No ESPN, Cricinfo, CricketArchive or
+Howstat page was opened, including the scorecard links inside the Wikipedia match boxes. No source opened gives
+the score when any of these batters came in, so law 2 is not used below.
+
+## Colin McDonald, 127 v West Indies, Kingston, 1955 (id 2148)
+- Fifth Test of five, 11-17 June 1955. Australia led 2-0 going in, so the series was already won. West Indies
+  357 and 319; Australia 758/8 declared, with Harvey 204 and McDonald in a stand of 295, and Miller (109) coming
+  in at 3/302. **Australia won by an innings and 82 runs**, and the series 3-0.
+- Sources: [Australia in the West Indies 1954-55](https://en.wikipedia.org/wiki/Australian_cricket_team_in_the_West_Indies_in_1954%E2%80%9355)
+  (all five results, the fifth Test totals), [Neil Harvey](https://en.wikipedia.org/wiki/Neil_Harvey) (the
+  295 stand with McDonald, 8/758, innings win), [Keith Miller](https://en.wikipedia.org/wiki/Keith_Miller) (in
+  at 3/302, 8/758), [Richie Benaud](https://en.wikipedia.org/wiki/Richie_Benaud) (2-0 before the fifth Test,
+  won the series 3-0). McDonald's 127 itself is from our dataset; none of these pages states the figure.
+- **Proposed: no.** High confidence. A won dead rubber (law 1 allows it) but one of several hundreds in 758, in
+  a match won by an innings.
+
+## Colin McDonald, 170 v England, Adelaide, 1959 (id 768)
+- Fourth Test of five, January-February 1959. Australia led 2-0 (won at Brisbane and Melbourne, drawn at
+  Sydney). McDonald, an opener, made his highest Test score, 170, though retired hurt for much of the second
+  day. **Australia won by 10 wickets**, going 3-0 up and regaining the Ashes.
+- Sources: [England in Australia 1958-59](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1958%E2%80%9359)
+  (all five results), [Colin McDonald](https://en.wikipedia.org/wiki/Colin_McDonald_(Australian_cricketer))
+  (170 in the fourth Test at Adelaide, retired hurt), [Richie Benaud](https://en.wikipedia.org/wiki/Richie_Benaud)
+  (the Adelaide win gave an unassailable 3-0 lead and the Ashes).
+- **Proposed: yes.** Low confidence. An opener's 170 in the win that settled a live series. Neither source gives
+  the team totals, so his share of the innings is not known.
+
+## Colin McDonald, 133 v England, Melbourne, 1959 (id 1908)
+- Fifth Test of five, February 1959. Australia had already won the series 3-0. McDonald made his second hundred
+  of the series on his home ground. **Australia won by 9 wickets**, for 4-0.
+- Sources: [England in Australia 1958-59](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1958%E2%80%9359)
+  (result, 3-0 going in), [Colin McDonald](https://en.wikipedia.org/wiki/Colin_McDonald_(Australian_cricketer))
+  (a second century in the fifth Test in Melbourne), [Richie Benaud](https://en.wikipedia.org/wiki/Richie_Benaud)
+  (the fifth Test won for 4-0).
+- **Proposed: no.** Low confidence. A won dead rubber after the Ashes were regained (law 1 allows it, law 5 gives
+  little). No source opened gives the totals.
+
+## Dean Jones, 184* v England, Sydney, 1987 (id 563)
+- Fifth Test of five, 10-15 January 1987. England led 2-0 and had kept the Ashes, so the series was decided.
+  Australia 343 (Jones 184* off 421 balls; next best Border 34) and 251; England 275 and 264. **Australia won by
+  55 runs**, their first Test win in 14. England won the series 2-1.
+- Sources: [1986-87 Ashes](https://en.wikipedia.org/wiki/1986%E2%80%9387_Ashes) (scorecard, 184*, Border's 34,
+  "first victory in 14 Tests"), [England in Australia 1986-87](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1986%E2%80%9387)
+  (all five results, England 2 wins to 1).
+- **Proposed: no.** High confidence on law 1: a dead rubber Australia had already lost, and law 1 only allows a
+  dead rubber when his side had already won the series. Worth Ben's eye: on the scorecard it is otherwise a strong
+  case (54% of the 343, nobody else past 34, in a 55-run win).
+
+## Doug Walters, 103 v West Indies, Sydney, 1969 (id 4079)
+- Fifth Test of five, 14-20 February 1969. Australia led 2-1, so the series was live. Australia 619 (Walters 242)
+  and 394/8 declared (Redpath 132, Walters 103); West Indies 279 and 352. **Australia won by 382 runs**, and the
+  series 3-1. Walters was the first to make a double hundred and a hundred in the same Test.
+- Sources: [West Indies in Australia 1968-69](https://en.wikipedia.org/wiki/West_Indian_cricket_team_in_Australia_in_1968%E2%80%9369)
+  (all results, the fifth Test totals and top scores), [Doug Walters](https://en.wikipedia.org/wiki/Doug_Walters)
+  (242 and a hundred in the same Test).
+- **Proposed: no.** High confidence. The second innings began 340 ahead (law 8), and Redpath also made a hundred
+  in it. His 242 in the first innings is the innings that mattered, and it is a separate row.
