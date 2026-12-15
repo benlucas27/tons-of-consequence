@@ -245,3 +245,5 @@ the score when any of these batters came in, so law 2 is not used below.
   (242 and a hundred in the same Test).
 - **Proposed: no.** High confidence. The second innings began 340 ahead (law 8), and Redpath also made a hundred
   in it. His 242 in the first innings is the innings that mattered, and it is a separate row.
+
+Ruled 15 Dec 2026: Ben took all five proposals. McDonald 170 (id 768) is a ToC. McDonald 127 (id 2148), McDonald 133 (id 1908), Dean Jones 184* (id 563) and Walters 103 (id 4079) are not.
