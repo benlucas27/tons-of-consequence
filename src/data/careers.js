@@ -2,15 +2,15 @@
  * Career batting figures for the players in src/data/compare-sets.js, worked out from Cricsheet's ball-by-ball
  * archive by scripts/build-careers.mjs. Generated: do not edit by hand. Hundreds are checked against the dataset.
  */
-export const CAREERS_AS_OF = "2026-12-01";
+export const CAREERS_AS_OF = "2026-12-13";
 export const CAREERS = {
   "Steve Smith|AUS": {
     "name": "Steve Smith",
-    "matches": 127,
-    "innings": 227,
+    "matches": 128,
+    "innings": 229,
     "notOuts": 28,
-    "runs": 11003,
-    "balls": 20439,
+    "runs": 11075,
+    "balls": 20551,
     "highScore": 239,
     "highScoreNotOut": false,
     "hundreds": 37,
@@ -18,7 +18,7 @@ export const CAREERS = {
     "fifties": 45,
     "ducks": 11,
     "firstTest": "2010-07-13",
-    "lastTest": "2026-10-18"
+    "lastTest": "2026-12-09"
   },
   "Virat Kohli|IND": {
     "name": "Virat Kohli",
@@ -310,11 +310,11 @@ export const CAREERS = {
   },
   "Travis Head|AUS": {
     "name": "Travis Head",
-    "matches": 70,
-    "innings": 120,
+    "matches": 71,
+    "innings": 122,
     "notOuts": 6,
-    "runs": 4863,
-    "balls": 7003,
+    "runs": 4890,
+    "balls": 7054,
     "highScore": 175,
     "highScoreNotOut": false,
     "hundreds": 13,
@@ -322,7 +322,7 @@ export const CAREERS = {
     "fifties": 20,
     "ducks": 7,
     "firstTest": "2018-10-07",
-    "lastTest": "2026-10-27"
+    "lastTest": "2026-12-09"
   },
   "Marnus Labuschagne|AUS": {
     "name": "Marnus Labuschagne",
