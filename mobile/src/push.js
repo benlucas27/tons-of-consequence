@@ -56,7 +56,9 @@ export async function offerAlerts() {
 export async function alertsOn() {
   const os = load();
   if (!os) return false;
-  try { return !!(await os.Notifications.getPermissionAsync()) && !!os.User.pushSubscription.optedIn; } catch (e) { return false; }
+  // `pushSubscription.optedIn` is not a property in react-native-onesignal 5 (it was always undefined, so the switch read
+  // as off after every relaunch). Ask the native side instead.
+  try { return !!(await os.Notifications.getPermissionAsync()) && !!(await os.User.pushSubscription.getOptedInAsync()); } catch (e) { return false; }
 }
 
 /** Asks iOS for permission (the first time) and turns alerts on. Returns whether they are on. */
