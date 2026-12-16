@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { WOMENS, WOMENS_TONS, WOMENS_BATTERS, WOMENS_BALL_BY_BALL } from '../src/lib/womens.js';
 
 test("every women's Test hundred is listed once, oldest first", () => {
-  assert.equal(WOMENS.length, 121);
-  assert.equal(new Set(WOMENS.map((h) => h.no)).size, 121);
+  assert.equal(WOMENS.length, 122);
+  assert.equal(new Set(WOMENS.map((h) => h.no)).size, 122);
   for (let i = 1; i < WOMENS.length; i++) assert.ok(WOMENS[i - 1].date <= WOMENS[i].date || WOMENS[i - 1].date.slice(0, 4) <= WOMENS[i].date.slice(0, 4));
 });
 
@@ -15,7 +15,7 @@ test("a women's ton of consequence is always in a win (law 1), and the others ar
 });
 
 test("the women's leaderboard adds up and the ball-by-ball count is 26 or fewer", () => {
-  assert.equal(WOMENS_BATTERS.reduce((a, b) => a + b.hundreds, 0), 121);
+  assert.equal(WOMENS_BATTERS.reduce((a, b) => a + b.hundreds, 0), 122);
   assert.equal(WOMENS_BATTERS.reduce((a, b) => a + b.tons, 0), 17);
   assert.ok(WOMENS_BALL_BY_BALL <= 40);
 });

@@ -688,4 +688,10 @@ export const FINAL_OLDER_RULINGS = {
   1012: [1, "Carried the innings", "The series was level. He made 158 not out, 35% of New Zealand's 451 for 9 declared, in reply to Pakistan's 169. New Zealand won by an innings and 99 runs.", "p"],
   // Ben's ruling, 10 Dec 2026.
   3824: [0, null, "He made 105 in Australia's second innings, and a bigger hundred (Greg Chappell's 144) came in the same innings. Australia won by 171 runs and took back the Ashes. On the facts we have, the match didn't hinge on it.", "p"],
+  // Ben's rulings, 15 Dec 2026 (weekly audit of 13 Dec, PR #37). Ben took all five proposals.
+  2148: [0, null, "Australia were already 2-0 up in the series. He made 127 in Australia's 758 for 8 declared, one of several hundreds in that innings. Australia won by an innings and 82 runs. On the facts we have, the match didn't hinge on it.", "p"],
+  768: [1, "Set up the win", "Australia led 2-0 with the Ashes still to win. The opener made 170, his highest Test score, and Australia won by 10 wickets to take the Ashes back.", "p"],
+  1908: [0, null, "A dead rubber: Australia had already won the series 3-0. He made 133 and Australia won by 9 wickets.", "p"],
+  563: [0, null, "A dead rubber: England had already kept the Ashes. He made 184 not out, 54% of Australia's 343, and Australia won by 55 runs, but a dead rubber only counts when his side had already won the series.", "p"],
+  4079: [0, null, "Australia already led by 340 when the second innings began, and another hundred came in the same innings. He made 103 and Australia won by 382 runs. His 242 in the first innings is the one that mattered.", "p"],
 };
