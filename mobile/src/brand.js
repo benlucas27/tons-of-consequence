@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 // The same ball the website's header, favicon and share images are drawn from.
 import { BALL } from '../../src/lib/ball';
 import { C, F } from './theme';
+import { UpdateBanner } from './update';
 
 export function Ball({ size = 30 }) {
   return (
@@ -28,7 +29,12 @@ const Wordmark = () => (
 /** The header on the five main screens (iPhone). */
 export function BrandHeader() {
   const { top } = useSafeAreaInsets();
-  return <View style={[s.bar, { paddingTop: top }]}><View style={s.in}><Wordmark /></View></View>;
+  return (
+    <View>
+      <View style={[s.bar, { paddingTop: top }]}><View style={s.in}><Wordmark /></View></View>
+      <UpdateBanner />
+    </View>
+  );
 }
 
 /** The header on screens opened from another: back, the page name, and the ball as a way home. */
