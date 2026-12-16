@@ -18,7 +18,11 @@ export default React.memo(function InningsRow({ c, position, move = 0, onPress, 
     <Pressable onPress={() => onPress(c.id)} style={({ pressed }) => [s.row, (pressed || selected) && s.on, selected && { borderLeftColor: C.red }]}>
       <Text style={[s.rank, position === 1 && { color: C.red }]}>{position}</Text>
       <View style={{ flex: 1, gap: 3 }}>
-        <Text style={s.name}>{c.name} <Text style={s.runs}>{runsText(c)}</Text></Text>
+        {/* The country sits on the name line in a muted outline, like the website's rows (not with the coloured ToC and result tags). */}
+        <View style={s.nameRow}>
+          <Text style={s.name}>{c.name} <Text style={s.runs}>{runsText(c)}</Text></Text>
+          {c.country ? <Text style={s.cc} accessibilityLabel={`Country: ${c.country}`}>{c.country}</Text> : null}
+        </View>
         <Text style={s.ctx}>{context(c)}</Text>
         <View style={s.tags}>
           {TON_IDS.has(c.id) ? <Tag label="ToC" color={C.gold} border={C.gold} /> : null}
@@ -44,6 +48,8 @@ const s = StyleSheet.create({
   on: { backgroundColor: C.panel },
   rank: { width: 32, color: C.mute, fontFamily: F.display, fontSize: 21, textAlign: 'right', fontVariant: ['tabular-nums'] },
   name: { color: C.ink, fontFamily: F.uiSemi, fontSize: 17, lineHeight: 22 },
+  nameRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 7, rowGap: 2 },
+  cc: { color: C.mute, borderColor: C.line, fontFamily: F.uiSemi, fontSize: 11, letterSpacing: 0.9, borderWidth: 1, borderRadius: 3, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
   runs: { color: C.red, fontFamily: F.displayBold, fontSize: 21 },
   ctx: { color: C.mute, fontFamily: F.ui, fontSize: 13 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
