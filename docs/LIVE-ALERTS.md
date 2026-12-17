@@ -45,6 +45,14 @@ Alerts therefore arrive up to about 7 minutes after the event, plus the free pla
 - The route is `/api/live/tick`, and `vercel.json` runs it every 7 minutes. Two checks less than 3 minutes apart count as one. Each run writes what it did to Vercel > Logs.
 - OneSignal's free plan covers 1,000 monthly users and six tags per person. Live alerts use five tags (`live_wickets`, `live_batter`, `live_team`, `live_partnership`, `live_match`).
 
+## What happened on day 1 in Adelaide (17 Dec 2026), and the fix
+No alerts were sent. Every check got "Scorecard ... not found" from `match_scorecard`, so each one fell back to paging through `currentMatches`. CricketData said "hits today exceeded hits limit" at 12:07pm Sydney time (about 40 minutes into play), and every later check asked again and was told "Blocked for 15 minutes", for the rest of the day. Our own cap of 90 never stepped in, so CricketData counts its hits differently from our count of requests.
+
+Fixed 18 Dec:
+- Once CricketData gives that limit wording, the alerts make no more requests until its new day (midnight GMT, 11am Sydney in summer). Logged as "CricketData limit reached".
+- Once the scorecard is missing for a match, checks go straight to team scores and only try the scorecard again every 2 hours.
+- Team scores come from one `match_info` request, and only fall back to searching `currentMatches` if that fails.
+
 ## Known limits
 - **No batter names on the free plan, possibly.** If the scorecard call is refused, each check makes a second request for team scores. The alerts still send wickets ("4th wicket down", without who), team totals, innings ends and results, but not batter milestones, and partnerships are announced without names. That doubles the requests per check, so in that case widen the schedule to every 14 minutes.
 - Partnerships are worked out, not read: the provider gives no fall-of-wicket list, so a partnership is counted from the first scorecard that shows the new wicket. It can be a few runs out, and is not announced if the site first sees the match in the middle of one.

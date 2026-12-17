@@ -267,17 +267,66 @@ test('without batter names, wickets and team totals still work, and names reappe
 
 // ---- the provider's requests
 
-test('if the scorecard is not on the plan, the provider falls back to team scores (two requests, no batters)', async () => {
-  const urls = [];
+test('if the scorecard is not available, the provider falls back to team scores from match_info (two requests, no batters)', async () => {
+  const paths = [];
   const fetchImpl = async (url) => {
-    urls.push(url);
-    if (new URL(url).pathname.endsWith('match_scorecard')) return { ok: false, status: 403, json: async () => ({}) };
-    return { ok: true, status: 200, json: async () => ({ status: 'success', data: [{ id: 'abc', name: 'x', teams: ['Australia', 'New Zealand'], status: 'Day 1', matchType: 'test', score: [{ r: 150, w: 2, o: 40, inning: 'Australia Inning 1' }] }] }) };
+    const path = new URL(url).pathname.split('/').pop();
+    paths.push(path);
+    if (path === 'match_scorecard') return { ok: true, status: 200, json: async () => ({ status: 'failure', reason: 'ERR: Scorecard abc not found' }) };
+    return { ok: true, status: 200, json: async () => ({ status: 'success', data: { id: 'abc', name: 'x', teams: ['Australia', 'New Zealand'], status: 'Day 1', matchType: 'test', score: [{ r: 150, w: 2, o: 40, inning: 'Australia Inning 1' }] } }) };
   };
-  const s = await cricketData('KEY', fetchImpl).snapshot('abc');
+  const s = await cricketData('KEY', fetchImpl, () => {}).snapshot('abc');
   assert.equal(s.innings[0].runs, 150);
   assert.deepEqual(s.innings[0].batters, []);
-  assert.equal(urls.length, 2);
+  assert.equal(s.source, 'teams');
+  assert.deepEqual(paths, ['match_scorecard', 'match_info']);
+  paths.length = 0;
+  assert.equal((await cricketData('KEY', fetchImpl, () => {}).snapshot('abc', { skipScorecard: true })).innings[0].runs, 150);
+  assert.deepEqual(paths, ['match_info'], 'skipping the scorecard costs one request');
+});
+
+test('if match_info fails too, the provider searches the current matches', async () => {
+  const paths = [];
+  const fetchImpl = async (url) => {
+    const path = new URL(url).pathname.split('/').pop();
+    paths.push(path);
+    if (path !== 'currentMatches') return { ok: false, status: 403, json: async () => ({}) };
+    return { ok: true, status: 200, json: async () => ({ status: 'success', data: [{ id: 'abc', name: 'x', teams: ['Australia', 'New Zealand'], status: 'Day 1', matchType: 'test', score: [{ r: 150, w: 2, o: 40, inning: 'Australia Inning 1' }] }] }) };
+  };
+  assert.equal((await cricketData('KEY', fetchImpl, () => {}).snapshot('abc')).innings[0].runs, 150);
+  assert.deepEqual(paths, ['match_scorecard', 'match_info', 'currentMatches']);
+});
+
+test("CricketData's limit wording stops the provider at once, with no fallback requests", async () => {
+  for (const reason of ['hits today exceeded hits limit', 'Blocked for 15 minutes', 'Blocking since hits today exceeded hits limit']) {
+    let made = 0;
+    const fetchImpl = async () => { made++; return { ok: true, status: 200, json: async () => ({ status: 'failure', reason }) }; };
+    await assert.rejects(() => cricketData('KEY', fetchImpl, () => {}).snapshot('abc'), (e) => e.limited === true);
+    assert.equal(made, 1, reason);
+  }
+});
+
+test('after CricketData says the limit is reached, no request is made until its new day (midnight GMT)', async () => {
+  const s = stand({ snapshots: [A, B] });
+  await runTick({ now: at(0), ...s });
+  const real = s.provider.snapshot;
+  let asked = 0;
+  s.provider.snapshot = async () => { asked++; throw Object.assign(new Error('CricketData match_scorecard: hits today exceeded hits limit'), { limited: true }); };
+  assert.match((await runTick({ now: at(1), ...s })).why, /limit reached/);
+  for (let i = 2; i < 20; i++) assert.match((await runTick({ now: at(i), ...s })).why, /waiting for its new day/);
+  assert.equal(asked, 1, 'one request, not one every check');
+  s.provider.snapshot = real;
+  assert.ok(s.db.state.blockedUntil === Date.parse('2026-12-10T00:00:00Z'));
+  assert.equal((await runTick({ now: new Date('2026-12-10T02:30:00Z'), ...s })).status, 'ok', 'day 2 of the Test, after the reset');
+  assert.equal(s.db.state.blockedUntil, null);
+});
+
+test('once the scorecard is missing, later checks skip it and try again only every 2 hours', async () => {
+  const s = stand({ snapshots: [] });
+  const skips = [];
+  s.provider.snapshot = async (_id, { skipScorecard } = {}) => { skips.push(skipScorecard); return { ...A, source: 'teams' }; };
+  for (let i = 0; i < 20; i++) await runTick({ now: at(i), ...s }); // 0 to 133 minutes
+  assert.deepEqual(skips.map((x, i) => (x ? null : i)).filter((x) => x !== null), [0, 18], 'asked at the start and again after 2 hours (126 minutes)');
 });
 
 test('the daily cap stops requests before they are made, and the key never appears in an error', async () => {
