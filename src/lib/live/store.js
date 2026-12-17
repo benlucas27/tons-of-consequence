@@ -9,6 +9,7 @@ let ready = false;
 async function setup(db) {
   if (ready) return;
   await db`create table if not exists live_state (test_key text primary key, match_id text, snapshot jsonb, memo jsonb, last_search timestamptz, last_check timestamptz, updated_at timestamptz not null default now())`;
+  await db`alter table live_state add column if not exists blocked_until timestamptz`;
   await db`create table if not exists live_sent (key text primary key, sent_at timestamptz not null default now())`;
   await db`create table if not exists live_calls (at timestamptz not null default now())`;
   await db`create index if not exists live_calls_at on live_calls (at)`;
@@ -25,14 +26,14 @@ export function databaseStore() {
   return {
     async getState(testKey) {
       await setup(db);
-      const [r] = await db`select match_id, snapshot, memo, last_search, last_check from live_state where test_key = ${testKey}`;
-      return r ? { matchId: r.match_id, snapshot: r.snapshot, memo: r.memo, lastSearch: ms(r.last_search), lastCheck: ms(r.last_check) } : null;
+      const [r] = await db`select match_id, snapshot, memo, last_search, last_check, blocked_until from live_state where test_key = ${testKey}`;
+      return r ? { matchId: r.match_id, snapshot: r.snapshot, memo: r.memo, lastSearch: ms(r.last_search), lastCheck: ms(r.last_check), blockedUntil: ms(r.blocked_until) } : null;
     },
     async saveState(testKey, s) {
       await setup(db);
-      await db`insert into live_state (test_key, match_id, snapshot, memo, last_search, last_check, updated_at)
-        values (${testKey}, ${s.matchId || null}, ${JSON.stringify(s.snapshot || null)}::jsonb, ${JSON.stringify(s.memo || null)}::jsonb, ${iso(s.lastSearch)}, ${iso(s.lastCheck)}, now())
-        on conflict (test_key) do update set match_id = excluded.match_id, snapshot = excluded.snapshot, memo = excluded.memo, last_search = excluded.last_search, last_check = excluded.last_check, updated_at = now()`;
+      await db`insert into live_state (test_key, match_id, snapshot, memo, last_search, last_check, blocked_until, updated_at)
+        values (${testKey}, ${s.matchId || null}, ${JSON.stringify(s.snapshot || null)}::jsonb, ${JSON.stringify(s.memo || null)}::jsonb, ${iso(s.lastSearch)}, ${iso(s.lastCheck)}, ${iso(s.blockedUntil)}, now())
+        on conflict (test_key) do update set match_id = excluded.match_id, snapshot = excluded.snapshot, memo = excluded.memo, last_search = excluded.last_search, last_check = excluded.last_check, blocked_until = excluded.blocked_until, updated_at = now()`;
     },
     /** True if this call is the one that gets to send the alert. */
     async claim(key) {

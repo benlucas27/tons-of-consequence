@@ -10,6 +10,9 @@ import { buildLivePush } from './messages.js';
 
 const SEARCH_EVERY = 30 * 60 * 1000; // while the provider has not listed the match, ask at most this often
 const MIN_GAP = 3 * 60 * 1000;       // two checks closer than this are one check run twice
+const SCORECARD_RETRY = 2 * 60 * 60 * 1000; // once the scorecard is missing for a match, ask for it again at most this often
+/** CricketData's day starts at midnight GMT (11am in Sydney in summer): the next one after `now`. */
+const nextGmtMidnight = (now) => { const d = new Date(now); d.setUTCHours(24, 0, 0, 0); return d.getTime(); };
 const idle = (why) => ({ status: 'idle', why });
 
 export async function runTick({ now = new Date(), store, provider, sender, tests = liveTests() }) {
@@ -19,18 +22,24 @@ export async function runTick({ now = new Date(), store, provider, sender, tests
   const state = (await store.getState(test.key)) || {};
   if (state.snapshot && state.snapshot.state === 'done') return idle('match finished');
   if (state.lastCheck && now.getTime() - state.lastCheck < MIN_GAP) return idle('checked a moment ago');
+  // After CricketData says the day's allowance is gone, every further request only extends its block: wait for its new day.
+  if (state.blockedUntil && now.getTime() < state.blockedUntil) return idle('CricketData limit reached, waiting for its new day');
 
   try {
     return await check({ now, test, state, store, provider, sender });
   } catch (e) {
     if (e.budget) return idle('daily request budget used up');
+    if (e.limited) {
+      await store.saveState(test.key, { ...state, lastCheck: now.getTime(), blockedUntil: nextGmtMidnight(now) });
+      return idle(`CricketData limit reached (${e.message}), waiting for its new day`);
+    }
     throw e;
   }
 }
 
 async function check({ now, test, state, store, provider, sender }) {
   let matchId = state.matchId || null;
-  const save = (patch) => store.saveState(test.key, { ...state, matchId, lastCheck: now.getTime(), ...patch });
+  const save = (patch) => store.saveState(test.key, { ...state, matchId, lastCheck: now.getTime(), blockedUntil: null, ...patch });
 
   if (!matchId) {
     if (state.lastSearch && now.getTime() - state.lastSearch < SEARCH_EVERY) return idle('match not listed yet');
@@ -39,8 +48,12 @@ async function check({ now, test, state, store, provider, sender }) {
     if (!matchId) return idle('match not listed yet');
   }
 
-  const next = await provider.snapshot(matchId);
   const prev = state.snapshot || null;
+  // The scorecard was missing last time: go straight to team scores, and only try the scorecard again every 2 hours.
+  const missingSince = prev && prev.source === 'teams' ? prev.scorecardTriedAt || 0 : 0;
+  const skipScorecard = Boolean(missingSince) && now.getTime() - missingSince < SCORECARD_RETRY;
+  const next = await provider.snapshot(matchId, { skipScorecard });
+  if (next.source === 'teams') next.scorecardTriedAt = skipScorecard ? missingSince : now.getTime();
   if (isBehind(prev, next)) { await save({}); return idle('provider went backwards'); }
 
   const { events, memo } = deriveEvents(prev, next, state.memo || {});
