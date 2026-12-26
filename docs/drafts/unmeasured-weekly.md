@@ -252,7 +252,7 @@ Ruled 15 Dec 2026: Ben took all five proposals. McDonald 170 (id 768) is a ToC. 
 
 # Unmeasured hundreds researched this week (27 Dec 2026)
 
-Only 27 men's hundreds are still unmeasured (none of them has a ToC count on the leaderboard yet, so this
+Only 28 hundreds are still unmeasured (none of them has a ToC count on the leaderboard yet, so this
 week's five are picked by notability and by sharing a match). Sources opened: Wikipedia only (tour pages and
 player articles); the Cricsheet-era sources do not cover these years. Wikipedia rate-limited this network
 for a while, so only five were reached. No ESPNcricinfo/CricketArchive page was opened (they appear only as
@@ -274,9 +274,8 @@ links inside Wikipedia's references).
   **Australia won by an innings and 82 runs**, 3-0.
 - Sources: [Australia in the West Indies 1954-55](https://en.wikipedia.org/wiki/Australian_cricket_team_in_the_West_Indies_in_1954%E2%80%9355)
   (all five results, totals); [Richie Benaud](https://en.wikipedia.org/wiki/Richie_Benaud) (century in the Fifth
-  Test at Kingston, a 3-0 series win; 2-0 lead after the Third Test). Miller's and Archer's own Wikipedia pages
-  did not give innings-by-innings detail, so their individual scores rest on the site's data plus the tour page's
-  list of the squad.
+  Test at Kingston, a 3-0 series win; 2-0 lead after the Third Test). Archer's page was not opened, and Miller's page
+  gave no innings detail, so their individual scores rest on the site's data plus the tour page.
 - **Proposed: no for all three.** Medium confidence. A dead rubber Australia had already won (law 1 allows it,
   law 5 gives little), a team total of 758, and the win was by an innings. None of the three came in under
   pressure that a source states.
