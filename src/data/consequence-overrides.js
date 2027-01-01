@@ -450,6 +450,7 @@ export const CONSEQUENCE_OVERRIDES = {
   "Jacques Kallis|131|2007|1999": { verdict: 'no', final: true, note: "The match was won. On the facts we have, the match didn't hinge on it." },
   "Kumar Sangakkara|222|2007|200": { verdict: 'no', final: true, note: "The match was won. On the facts we have, the match didn't hinge on it." },
   "Steve Smith|131|2025|2009": { verdict: 'yes', final: true, scenario: "Carried the innings", note: "The match was won." },
+  "Joe Root|148|2026|4660": { verdict: 'yes', final: true, scenario: "Carried the innings", note: "In at 2 for 32, 254 ahead. He made 45% of the team's 328, and no one else came close. England won by 218 runs. It was a tribute to his grandfather Don, who had died the week before. He added 84 for the 9th wicket, against an elite attack." },
   "Joe Root|130|2015|2043": { verdict: 'no', final: true, note: "The match was won. On the facts we have, the match didn't hinge on it." },
   "Younis Khan|118|2015|2756": { verdict: 'no', final: true, note: "The match was won. On the facts we have, the match didn't hinge on it." },
   "Kane Williamson|113|2014|3154": { verdict: 'no', final: true, note: "The match was won. On the facts we have, the match didn't hinge on it." },

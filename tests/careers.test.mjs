@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { battingLines, addMatch, derived, emptyCareer } from '../src/lib/careerStats.js';
 import { COMPARE_SETS, setById, compareCareers } from '../src/lib/careerCompare.js';
-import { CAREERS } from '../src/data/careers.js';
+import { CAREERS, CAREERS_THROUGH_ID } from '../src/data/careers.js';
+import { coverageProblem, archiveIsBehind } from '../src/lib/careerCoverage.js';
+import { REFERENCE_POINTS } from '../src/data/reference-points.js';
 import { ALL } from '../src/lib/dataset.js';
 import { DEFAULT_ORDER, PRESETS } from '../src/lib/scoring.js';
 
@@ -55,16 +57,26 @@ test('every preset comparison has figures that agree with the ranking dataset', 
     for (const p of set.players) {
       const career = CAREERS[`${p.name}|${p.country}`];
       assert.ok(career, `no career figures for ${p.name}: run node scripts/build-careers.mjs`);
-      const inDataset = ALL.filter((c) => c.name === p.name && c.country === p.country).length;
-      if (career.partial) {
-        // a career that began before the archive is complete: fewer hundreds in the archive is expected, and it is flagged
-        assert.ok(career.hundreds < inDataset && career.datasetHundreds === inDataset, `${p.name}: partial flag does not match the dataset`);
-      } else {
-        assert.equal(career.hundreds, inDataset, `${p.name}: ${career.hundreds} hundreds in the archive but ${inDataset} in the dataset`);
-      }
+      const rows = ALL.filter((c) => c.name === p.name && c.country === p.country);
+      assert.equal(coverageProblem(career, rows, CAREERS_THROUGH_ID), null, p.name);
       assert.ok(career.innings > career.notOuts && career.runs > 0 && career.matches > 0);
     }
   }
+});
+
+test('a brand-new hundred is pending, but any other disagreement is still caught', () => {
+  const rows = [{ id: 1 }, { id: 5 }, { id: 9 }];
+  assert.equal(coverageProblem({ hundreds: 3 }, rows, 9), null);
+  assert.equal(coverageProblem({ hundreds: 2 }, rows, 5), null); // #9 came after the figures were worked out
+  assert.match(coverageProblem({ hundreds: 2 }, rows, 9), /2 hundreds in the career figures but 3/); // one missing that should be there
+  assert.match(coverageProblem({ hundreds: 3 }, rows, 5), /3 hundreds in the career figures but 2/); // one too many
+  assert.equal(coverageProblem({ hundreds: 1, partial: true, datasetHundreds: 2 }, rows, 5), null);
+  assert.match(coverageProblem({ hundreds: 1, partial: true, datasetHundreds: 2 }, rows, 9), /partial flag/);
+  // the builder waits for a slow archive only when the shortfall is explained by hundreds newer than the last figures
+  assert.equal(archiveIsBehind(2, rows, 5), true);
+  assert.equal(archiveIsBehind(1, rows, 5), false);
+  assert.equal(archiveIsBehind(2, rows, 9), false);
+  assert.equal(archiveIsBehind(4, rows, 5), false);
 });
 
 test('the Big Four comparison: tables, leaders and a verdict that only states facts', () => {
@@ -98,7 +110,14 @@ test('the career presets show what their hundreds did: win rate, tons of consequ
   const r = compareCareers(COMPARE_SETS[0], DEFAULT_ORDER);
   const row = (key) => r.reference.find((x) => x.key === key);
   const smith = r.players.findIndex((p) => p.name === 'Steve Smith');
-  assert.equal(row('winRate').display[smith], '68% (25 of 37)');
+  // Worked out from the dataset, so the next Smith hundred cannot break it. The saved figures may leave out only hundreds
+  // newer than the last refresh.
+  const his = ALL.filter((c) => c.name === 'Steve Smith').sort((a, b) => a.id - b.id);
+  const counted = his.slice(0, REFERENCE_POINTS['Steve Smith|AUS'].hundreds);
+  assert.ok(his.slice(counted.length).every((c) => c.id > CAREERS_THROUGH_ID));
+  const known = counted.filter((c) => ['win', 'draw', 'loss'].includes(c.matchResult));
+  const won = known.filter((c) => c.matchResult === 'win').length;
+  assert.equal(row('winRate').display[smith], `${Math.round((100 * won) / known.length)}% (${won} of ${known.length})`);
   assert.ok(row('tons').leaders.length > 0);
   assert.equal(row('topTier').scored, false); // context, not a contest
   assert.equal(r.reference.length, 7);

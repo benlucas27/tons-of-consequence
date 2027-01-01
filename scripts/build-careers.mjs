@@ -6,7 +6,9 @@
  *   node scripts/build-careers.mjs --check      # report only, write nothing
  *
  * Safety net: each player's hundreds are compared with the centuries in the dataset (src/data/sample.js). If
- * they disagree the figures are not trusted and the script stops without writing.
+ * they disagree the figures are not trusted and the script stops without writing. The one exception is a hundred added
+ * since the last run that Cricsheet does not have yet: the old figures are kept (the site names the hundred beside them,
+ * see src/lib/careerCoverage.js) and the script finishes normally, so a slow archive never blocks an update.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -16,6 +18,8 @@ import AdmZip from 'adm-zip';
 import { addMatch, derived } from '../src/lib/careerStats.js';
 import { COMPARE_SETS } from '../src/data/compare-sets.js';
 import { ALL } from '../src/lib/dataset.js';
+import { archiveIsBehind } from '../src/lib/careerCoverage.js';
+import { CAREERS_THROUGH_ID } from '../src/data/careers.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'src/data/careers.js');
@@ -45,14 +49,17 @@ for (const entry of zip.getEntries()) {
 fs.rmSync(dir, { recursive: true, force: true });
 
 let ok = true;
+let behind = 0; // players with a brand-new hundred the archive does not have yet
 const result = {};
 for (const p of players) {
   const c = careers[p.cricsheet];
   if (!c) { console.log(`MISSING ${p.name}: no matches found for id ${p.cricsheet}`); ok = false; continue; }
-  const inDataset = ALL.filter((x) => x.name === p.name && x.country === p.country).length;
+  const rows = ALL.filter((x) => x.name === p.name && x.country === p.country);
+  const inDataset = rows.length;
+  if (archiveIsBehind(c.hundreds, rows, CAREERS_THROUGH_ID)) { behind += 1; console.log(`wait ${p.name.padEnd(16)} ${c.hundreds} hundreds in the archive, ${inDataset} in the dataset: the newest is not in the archive yet`); continue; }
   // Cricsheet is complete only from about 2006 (patchy 2001-05, none before), so a career that starts earlier is partial:
   // the archive may hold fewer hundreds than the dataset, never more.
-  const earliest = Math.min(...ALL.filter((x) => x.name === p.name && x.country === p.country).map((x) => x.year));
+  const earliest = Math.min(...rows.map((x) => x.year));
   const partial = earliest < 2006 && c.hundreds < inDataset;
   const agree = inDataset === c.hundreds || partial;
   if (!agree) ok = false;
@@ -62,6 +69,7 @@ for (const p of players) {
 }
 console.log(`${matches} men's Tests read; archive runs to ${latest}`);
 if (!ok) { console.error('The figures disagree with the dataset, so nothing was written.'); process.exit(1); }
+if (behind) { console.log(`Cricsheet has not caught up for ${behind} player(s), so the career figures were left as they are. The next run will refresh them.`); process.exit(0); }
 if (checkOnly) process.exit(0);
 
 fs.writeFileSync(out, `/**
@@ -69,6 +77,8 @@ fs.writeFileSync(out, `/**
  * archive by scripts/build-careers.mjs. Generated: do not edit by hand. Hundreds are checked against the dataset.
  */
 export const CAREERS_AS_OF = ${JSON.stringify(latest)};
+/** The newest dataset row when these figures were worked out. Hundreds with a higher id are not in them yet. */
+export const CAREERS_THROUGH_ID = ${Math.max(...ALL.map((c) => c.id))};
 export const CAREERS = ${JSON.stringify(result, null, 2)};
 `);
 console.log(`wrote ${path.relative(root, out)}`);

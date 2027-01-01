@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { compareCareers } from '@/lib/careerCompare';
+import { pendingText } from '@/lib/careerCoverage';
 import { inningsPath } from '@/lib/dataset';
 import { fmt1, ord, runsText } from '@/lib/format';
 
@@ -79,6 +80,11 @@ export default function CareerCompare({ set, order, bias }) {
       {r.partials.length > 0 && (
         <p className="src">
           † Partial figures: ball-by-ball records are complete only from about 2006, so for {r.partials.map((x) => `${x.name} (${x.archive} of ${x.total} hundreds covered)`).join(', ')} the career numbers cover only part of the career. They are shown for context and never counted as leading. The ranking and &ldquo;what their hundreds did&rdquo; sections use every hundred.
+        </p>
+      )}
+      {r.pending.length > 0 && (
+        <p className="src">
+          Just added: {pendingText(r.pending)} {r.pending.length === 1 && r.pending[0].innings.length === 1 ? 'is' : 'are'} in the ranking but not yet in &ldquo;By the numbers&rdquo;, which catches up when the ball-by-ball record arrives.
         </p>
       )}
       <p className="src">

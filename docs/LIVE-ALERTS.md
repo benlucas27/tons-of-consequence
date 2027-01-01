@@ -1,5 +1,7 @@
 # Live Test alerts (Australia's home Test series)
 
+> **Switched off 1 Jan 2027 (Ben's decision).** The site is on Vercel's free plan, which refuses every update to a site with a job that runs more than once a day. The code and settings are all still here. To switch back on: move to Vercel Pro, then put `{ "path": "/api/live/tick", "schedule": "*/7 * * * *" }` back in the `crons` list in `vercel.json` and update the once-a-day check in `tests/live-alerts.test.mjs`. The app still shows the Live Test alerts switch until its next release. The "New ToC" alerts are separate and not affected.
+
 Built 9 Dec 2026. **Switched on 10 Dec 2026** (settings added in Vercel; app 1.1.0 released the same day). Not yet proven on a real scorecard: see step 3.
 
 ## What it does
