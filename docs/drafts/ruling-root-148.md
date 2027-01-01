@@ -8,7 +8,7 @@ Written 1 January 2027. **No ruling is recorded.** The site shows this hundred w
 - Root came in at **32 for 2** in England's second innings. England led by 222 on first innings, so they were **254 ahead** when he walked in.
 - It nearly slipped. England were 90 for 3, then **105 for 4** with Root on 22. The lead was 327.
 - He put on 54 with Lawrence, 62 with Cox and 84 (unbroken) with Robinson for the 9th wicket. He finished 148 not out off 177 balls, **45% of the 328**. The next best score was 36.
-- His first hundred took 154 balls; his last 23 balls brought 46.
+- The hundred took 154 balls; his last 23 balls brought 46.
 - His grandfather Don had died the Sunday before. England wore black armbands and Root raised his bat to the sky and kissed his. He was player of the match.
 
 ## Against the 13 laws
@@ -45,7 +45,7 @@ So law 7 decides it. At 44.1 the model calls it a coin toss (46% of nudged versi
 
 ## The case against
 
-- England were 254 ahead when he came in. South Africa needed a world-record chase before he had made many.
+- England were 254 ahead when he came in. The lead had already reached 327 when he had only 22.
 - Take all 148 of his runs away and England still win by 70, on simple arithmetic.
 - Of the 132 measured hundreds in wins where the side was more than 200 ahead, Warner's is the only ToC in the ball-by-ball record. That one also came in a series decider; this was a first Test.
 - The tributes counted so far followed the death of a fellow player (Phillip Hughes). A family loss would be a new use of law 7.
