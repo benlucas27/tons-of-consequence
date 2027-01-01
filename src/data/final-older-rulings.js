@@ -3,6 +3,11 @@
  * Made under the 12 laws, so they stand over the rules. id -> [1 if a ton of consequence else 0, scenario or null, reason, evidence].
  */
 export const FINAL_OLDER_RULINGS = {
+  // Ben, 1 Jan 2027: the weekly audit of 27 Dec 2026 (docs/drafts/unmeasured-weekly.md, PR 42). Miller 145* (1396) stays open.
+  1772: [1, "Carried the innings", "Australia were 2-0 down in the series. He made 136 and added 346 with Bradman (270) for the sixth wicket, from 5 for 97. Australia won by 365 runs, kept the series alive and went on to win it 3-2.", "h"],
+  3451: [0, null, "A dead rubber his side had already won: Australia led the series 2-0 going into the last Test. He made 109 of their 758 for 8 declared, one of five hundreds in the innings, and Australia won by an innings and 82 runs.", "p"],
+  2104: [0, null, "A dead rubber his side had already won: Australia led the series 2-0 going into the last Test. He made 128 of their 758 for 8 declared, one of five hundreds in the innings, and Australia won by an innings and 82 runs.", "p"],
+  2495: [0, null, "A dead rubber his side had already won: Australia led the series 2-0 going into the last Test. He made 121 of their 758 for 8 declared, one of five hundreds in the innings, and Australia won by an innings and 82 runs.", "p"],
   // Rulings from the challenge review, 29 Oct 2026 (Faf's replaces an older "no" that was recorded without the ball-by-ball facts).
   3333: [1, "Saved the match", "South Africa were 4 for 45 chasing 430 when he came in. He made 110 not out off 376 balls on his debut, 44% of the team's 248, and South Africa batted 148 overs to draw the Test with two wickets in hand.", "b"],
   413: [1, "Rescued the innings", "Australia were 3 for 73 replying to West Indies' 265 when he came in. He made 200 in 555 minutes, 38% of the team's 531, and added 231 with Mark Waugh (126) for the fourth wicket. Australia won by an innings and 53 runs, took the decider and the series 2-1.", "h"],
