@@ -247,3 +247,41 @@ the score when any of these batters came in, so law 2 is not used below.
   in it. His 242 in the first innings is the innings that mattered, and it is a separate row.
 
 Ruled 15 Dec 2026: Ben took all five proposals. McDonald 170 (id 768) is a ToC. McDonald 127 (id 2148), McDonald 133 (id 1908), Dean Jones 184* (id 563) and Walters 103 (id 4079) are not.
+
+---
+
+# Unmeasured hundreds researched this week (27 Dec 2026)
+
+Only 28 hundreds are still unmeasured (none of them has a ToC count on the leaderboard yet, so this
+week's five are picked by notability and by sharing a match). Sources opened: Wikipedia only (tour pages and
+player articles); the Cricsheet-era sources do not cover these years. Wikipedia rate-limited this network
+for a while, so only five were reached. No ESPNcricinfo/CricketArchive page was opened (they appear only as
+links inside Wikipedia's references).
+
+## Jack Fingleton, 136 v England, Melbourne, 1937 (id 1772)
+- Third Test of five, 1-6 Jan 1937. England led 2-0. Australia 200 and 564 (Fingleton 136 and Bradman 270 in a
+  346-run sixth-wicket stand, from 5/97); England 76/9 declared and 323. **Australia won by 365 runs**, kept
+  the series alive and went on to win it 3-2.
+- Sources: [Jack Fingleton](https://en.wikipedia.org/wiki/Jack_Fingleton) (136, the 346 stand, "prevent England
+  from taking an unassailable 3-0 lead"); [English tour of Australia 1936-37](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1936%E2%80%9337)
+  (totals, 365 runs, 3-2 from 2-0 down).
+- **Proposed: yes.** High confidence. Law 1 is met (win, series live and 2-0 down), and the hundred turned a
+  Test Australia were losing on a sticky wicket.
+
+## Keith Miller 109, Ron Archer 128, Richie Benaud 121 v West Indies, Kingston, 1955 (ids 3451, 2104, 2495)
+- Fifth Test of five, 11-17 June 1955. Australia led 2-0 (won Tests 1 and 3, the others drawn), so the series was
+  already won. Australia 758/8 declared (Harvey 204 and these three hundreds); West Indies 357 and 319.
+  **Australia won by an innings and 82 runs**, 3-0.
+- Sources: [Australia in the West Indies 1954-55](https://en.wikipedia.org/wiki/Australian_cricket_team_in_the_West_Indies_in_1954%E2%80%9355)
+  (all five results, totals); [Richie Benaud](https://en.wikipedia.org/wiki/Richie_Benaud) (century in the Fifth
+  Test at Kingston, a 3-0 series win; 2-0 lead after the Third Test). Archer's page was not opened, and Miller's page
+  gave no innings detail, so their individual scores rest on the site's data plus the tour page.
+- **Proposed: no for all three.** Medium confidence. A dead rubber Australia had already won (law 1 allows it,
+  law 5 gives little), a team total of 758, and the win was by an innings. None of the three came in under
+  pressure that a source states.
+
+## Keith Miller, 145* v England, Sydney, 1951 (id 1396)
+- Third Test of five, Jan 1951. Australia led 2-0 and **won by an innings and 13 runs**, going 3-0 up.
+- Sources: [English tour of Australia 1950-51](https://en.wikipedia.org/wiki/English_cricket_team_in_Australia_in_1950%E2%80%9351)
+  (results only). A second source with team totals was not reached.
+- **Proposed: cannot tell.** Low confidence. Result and series state are known, totals are not.
