@@ -3,6 +3,8 @@
  * archive by scripts/build-careers.mjs. Generated: do not edit by hand. Hundreds are checked against the dataset.
  */
 export const CAREERS_AS_OF = "2026-12-13";
+/** The newest dataset row when these figures were worked out. Hundreds with a higher id are not in them yet. */
+export const CAREERS_THROUGH_ID = 4659;
 export const CAREERS = {
   "Steve Smith|AUS": {
     "name": "Steve Smith",

@@ -4,6 +4,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { createServer, resolveWeighting } from '../src/lib/mcp.js';
 import { PRESETS } from '../src/lib/scoring.js';
+import { CAREERS } from '../src/data/careers.js';
 
 async function connect() {
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -120,7 +121,7 @@ test('compare_careers gives the Big Four numbers, ranking and leaders', async ()
   assert.equal(data.set, 'The Big Four');
   assert.equal(Object.keys(data.measuresLed).length, 4);
   const hundreds = data.theNumbers.find((m) => m.measure === 'Hundreds');
-  assert.equal(hundreds.values['Joe Root'], '41');
+  assert.equal(hundreds.values['Joe Root'], String(CAREERS['Joe Root|ENG'].hundreds)); // careers.test.mjs checks that figure against the dataset
   assert.ok(data.theNumbers.find((m) => m.measure === 'Average').values['Steve Smith']);
   assert.ok(data.summary.length >= 2);
   assert.equal(data.bestInnings['Kane Williamson'].length, 3);

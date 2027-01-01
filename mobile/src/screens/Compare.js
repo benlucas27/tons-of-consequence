@@ -4,6 +4,7 @@ import { rankAll } from '../../../src/lib/dataset';
 import { LEVERS, RANK_WEIGHTS } from '../../../src/lib/scoring';
 import { compareInnings, searchInnings, findInnings } from '../../../src/lib/ask';
 import { COMPARE_SETS, compareCareers } from '../../../src/lib/careerCompare';
+import { pendingText } from '../../../src/lib/careerCoverage';
 import { fmt1, context, runsText } from '../../../src/lib/format';
 import { weightQuery } from '../../../src/lib/scoring';
 import { useWeighting } from '../weighting';
@@ -122,6 +123,7 @@ function Careers() {
       <Table title="By the ranking" rows={r.ranking} players={r.players} />
       <Table title="What their hundreds did" rows={r.reference} players={r.players} />
       {r.partials.length > 0 ? <Small>† Partial figures: ball-by-ball records are complete only from about 2006, so some career numbers cover only part of the career. They are never counted as leading.</Small> : null}
+      {r.pending.length > 0 ? <Small>Just added to the ranking but not yet in “By the numbers”: {pendingText(r.pending)}. They catch up when the ball-by-ball record arrives.</Small> : null}
       <Small>Career figures come from ball-by-ball records (Cricsheet) up to {r.asOf}.</Small>
     </View>
   );

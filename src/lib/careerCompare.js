@@ -5,10 +5,11 @@
  * who leads on what; it doesn't invent an opinion.
  */
 import { COMPARE_SETS } from '../data/compare-sets.js';
-import { CAREERS, CAREERS_AS_OF } from '../data/careers.js';
+import { CAREERS, CAREERS_AS_OF, CAREERS_THROUGH_ID } from '../data/careers.js';
 import { REFERENCE_POINTS } from '../data/reference-points.js';
 import { rankAll } from './dataset.js';
 import { derived } from './careerStats.js';
+import { pendingHundreds } from './careerCoverage.js';
 import { NATIONS } from './scoring.js';
 
 export { COMPARE_SETS, CAREERS_AS_OF };
@@ -134,5 +135,7 @@ export function compareCareers(set, order, bias = null) {
     top > 0 ? `Across all ${scored.length} measures, ${join(overall)} ${overall.length > 1 ? 'share the most leads' : 'leads on the most'} (${top}).` : '',
   ].filter(Boolean);
   const partials = players.filter(isPartial).map((p) => ({ name: p.name, archive: p.career.hundreds, total: p.career.datasetHundreds }));
-  return { set, players, partials, numbers, ranking, reference, leads, measures: scored.length, summary, asOf: CAREERS_AS_OF };
+  // hundreds in the ranking that are newer than the career figures: always named beside them, never silently missing
+  const pending = players.map((p) => ({ name: p.name, innings: pendingHundreds(p.innings, CAREERS_THROUGH_ID) })).filter((p) => p.innings.length);
+  return { set, players, partials, pending, numbers, ranking, reference, leads, measures: scored.length, summary, asOf: CAREERS_AS_OF };
 }

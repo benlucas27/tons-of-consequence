@@ -51,6 +51,14 @@ jobs:
 
       - run: npm ci
 
+      # The scan only adds rows to sample.js, so the career figures on the Compare page are refreshed here. If Cricsheet does not
+      # have the match yet the old figures stay, and the site names the new hundred beside them (src/lib/careerCoverage.js).
+      # The tests below decide whether what is left is fit to publish.
+      - name: Refresh career figures for the preset comparisons
+        run: |
+          if git diff --quiet origin/main -- src/data/sample.js; then echo "No dataset change."; exit 0; fi
+          node scripts/build-careers.mjs || echo "::warning::Career figures could not be refreshed, so they were left as they are."
+
       # Verdicts are only rebuilt when the dataset changed, and never published if an existing yes/no changes.
       - name: Refresh the Consequence Test verdicts
         run: |
