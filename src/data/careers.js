@@ -2,23 +2,25 @@
  * Career batting figures for the players in src/data/compare-sets.js, worked out from Cricsheet's ball-by-ball
  * archive by scripts/build-careers.mjs. Generated: do not edit by hand. Hundreds are checked against the dataset.
  */
-export const CAREERS_AS_OF = "2026-12-13";
+export const CAREERS_AS_OF = "2026-12-30";
+/** The newest dataset row when these figures were worked out. Hundreds with a higher id are not in them yet. */
+export const CAREERS_THROUGH_ID = 4662;
 export const CAREERS = {
   "Steve Smith|AUS": {
     "name": "Steve Smith",
-    "matches": 128,
-    "innings": 229,
+    "matches": 130,
+    "innings": 233,
     "notOuts": 28,
-    "runs": 11075,
-    "balls": 20551,
+    "runs": 11289,
+    "balls": 21039,
     "highScore": 239,
     "highScoreNotOut": false,
     "hundreds": 37,
     "doubleHundreds": 4,
-    "fifties": 45,
+    "fifties": 47,
     "ducks": 11,
     "firstTest": "2010-07-13",
-    "lastTest": "2026-12-09"
+    "lastTest": "2026-12-26"
   },
   "Virat Kohli|IND": {
     "name": "Virat Kohli",
@@ -38,19 +40,19 @@ export const CAREERS = {
   },
   "Joe Root|ENG": {
     "name": "Joe Root",
-    "matches": 169,
-    "innings": 309,
-    "notOuts": 26,
-    "runs": 14278,
-    "balls": 24783,
+    "matches": 171,
+    "innings": 313,
+    "notOuts": 27,
+    "runs": 14515,
+    "balls": 25135,
     "highScore": 262,
     "highScoreNotOut": false,
-    "hundreds": 41,
+    "hundreds": 42,
     "doubleHundreds": 6,
     "fifties": 69,
     "ducks": 15,
     "firstTest": "2012-12-13",
-    "lastTest": "2026-09-09"
+    "lastTest": "2026-12-26"
   },
   "Kane Williamson|NZ": {
     "name": "Kane Williamson",
@@ -294,35 +296,35 @@ export const CAREERS = {
   },
   "Harry Brook|ENG": {
     "name": "Harry Brook",
-    "matches": 41,
-    "innings": 70,
+    "matches": 43,
+    "innings": 74,
     "notOuts": 2,
-    "runs": 3610,
-    "balls": 4182,
+    "runs": 3659,
+    "balls": 4252,
     "highScore": 317,
     "highScoreNotOut": false,
     "hundreds": 10,
     "doubleHundreds": 1,
     "fifties": 20,
-    "ducks": 5,
+    "ducks": 6,
     "firstTest": "2022-09-08",
-    "lastTest": "2026-09-09"
+    "lastTest": "2026-12-26"
   },
   "Travis Head|AUS": {
     "name": "Travis Head",
-    "matches": 71,
-    "innings": 122,
+    "matches": 73,
+    "innings": 126,
     "notOuts": 6,
-    "runs": 4890,
-    "balls": 7054,
+    "runs": 5188,
+    "balls": 7481,
     "highScore": 175,
     "highScoreNotOut": false,
-    "hundreds": 13,
+    "hundreds": 14,
     "doubleHundreds": 0,
-    "fifties": 20,
+    "fifties": 21,
     "ducks": 7,
     "firstTest": "2018-10-07",
-    "lastTest": "2026-12-09"
+    "lastTest": "2026-12-26"
   },
   "Marnus Labuschagne|AUS": {
     "name": "Marnus Labuschagne",
@@ -490,19 +492,19 @@ export const CAREERS = {
   },
   "Ben Duckett|ENG": {
     "name": "Ben Duckett",
-    "matches": 49,
-    "innings": 91,
+    "matches": 51,
+    "innings": 95,
     "notOuts": 3,
-    "runs": 3364,
-    "balls": 3902,
+    "runs": 3501,
+    "balls": 4059,
     "highScore": 182,
     "highScoreNotOut": false,
     "hundreds": 7,
     "doubleHundreds": 0,
-    "fifties": 16,
+    "fifties": 17,
     "ducks": 7,
     "firstTest": "2016-10-20",
-    "lastTest": "2026-09-09"
+    "lastTest": "2026-12-26"
   },
   "Ollie Pope|ENG": {
     "name": "Ollie Pope",

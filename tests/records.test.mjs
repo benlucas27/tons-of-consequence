@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { ALL } from '../src/lib/dataset.js';
 import { parseRecordsQuestion, batterRecords } from '../src/lib/records.js';
 
 test('counting questions become filters, and ranking questions are left to ask', () => {
@@ -19,6 +20,6 @@ test('the records leaderboard counts and warns where the data is partial', () =>
   assert.equal(r.results.length, 3);
   assert.ok(r.caveat);
   const smith = batterRecords({ batter: 'Steve Smith', limit: 1 }).results[0];
-  assert.equal(smith.hundreds, 37);
+  assert.equal(smith.hundreds, ALL.filter((c) => c.name === 'Steve Smith').length);
   assert.throws(() => batterRecords({ country: 'Atlantis' }), /Unknown country/);
 });

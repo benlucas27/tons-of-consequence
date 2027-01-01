@@ -146,10 +146,15 @@ test('a series can be switched on and off, in the file or by LIVE_SERIES', () =>
 });
 
 test('a day of watching fits inside the free allowance of 100 requests', () => {
-  // the cron runs at :00 :07 :14 ... :56 (see vercel.json): 9 checks an hour, over the longest window the alerts watch
+  // when switched on, the cron runs at :00 :07 :14 ... :56 (see docs/LIVE-ALERTS.md): 9 checks an hour, over the longest window the alerts watch
   const window = 8.5; // hours: 15 minutes before the first ball to 8 hours after, with a margin
   assert.ok(Math.ceil(window * 9) + 2 <= 90, 'checks plus a match search stay under the cap of 90');
-  assert.equal(JSON.parse(require_vercel()).crons[0].schedule, '*/7 * * * *');
+});
+
+test('no scheduled job runs more than once a day, because Vercel\'s free plan refuses the whole site if one does', () => {
+  for (const { path, schedule } of JSON.parse(require_vercel()).crons ?? []) {
+    assert.match(schedule, /^\d+ \d+ /, `${path} runs more than once a day (${schedule})`);
+  }
 });
 
 // ---- the check as a whole, with stand-ins for the database, the provider and OneSignal
