@@ -694,4 +694,6 @@ export const FINAL_OLDER_RULINGS = {
   1908: [0, null, "A dead rubber: Australia had already won the series 3-0. He made 133 and Australia won by 9 wickets.", "p"],
   563: [0, null, "A dead rubber: England had already kept the Ashes. He made 184 not out, 54% of Australia's 343, and Australia won by 55 runs, but a dead rubber only counts when his side had already won the series.", "p"],
   4079: [0, null, "Australia already led by 340 when the second innings began, and another hundred came in the same innings. He made 103 and Australia won by 382 runs. His 242 in the first innings is the one that mattered.", "p"],
+  // Corrected 1 Jan 2027: the old reason said England lost the match. They won it by one wicket, but the series had gone.
+  3928: [0, null, "A dead rubber: Australia had already won the series. England were 5 for 48 chasing 263 when he came in. He made 104 in 77 minutes and England won by one wicket, but a dead rubber only counts when his side had already won the series.", "h"],
 };

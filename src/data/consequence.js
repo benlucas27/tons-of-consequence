@@ -3911,7 +3911,7 @@ export const CONSEQUENCE = {
   3925: [0,null,"He made 23% of the team's runs. The match didn't hinge on it: he came in at 4 for 218.","b"],
   3926: [0,null,"He made 29% of the team's runs. On the facts we have, the match didn't hinge on it.","p"],
   3927: [0,null,"He made 35% of the team's runs. On the facts we have, the match didn't hinge on it.","p"],
-  3928: [0,null,"The team lost the match. A loss: even a great hundred can't be a ton of consequence in a defeat.","r"],
+  3928: [0,null,"A dead rubber: Australia had already won the series. England were 5 for 48 chasing 263 when he came in. He made 104 in 77 minutes and England won by one wicket, but a dead rubber only counts when his side had already won the series.","h"],
   3929: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","p"],
   3930: [0,null,"A draw: without a ball-by-ball record we cannot say the hundred saved it.","p"],
   3931: [1,"Rescued the innings","His side trailed by 305 when the innings began. He made 32% of the team's 322. The team won by 3 wickets.","p"],
