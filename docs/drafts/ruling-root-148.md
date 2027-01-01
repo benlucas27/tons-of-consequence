@@ -1,6 +1,6 @@
-# Ruling needed: Joe Root 148* v South Africa, Johannesburg, December 2026 (#4660)
+# Joe Root 148* v South Africa, Johannesburg, December 2026 (#4660)
 
-Written 1 January 2027. **No ruling is recorded.** The site shows this hundred without a verdict until Ben decides.
+**Ben ruled on 1 January 2027: a ToC ("Carried the innings"), with the tribute counted under law 7.** The case below is as it was put to him.
 
 ## What happened
 
