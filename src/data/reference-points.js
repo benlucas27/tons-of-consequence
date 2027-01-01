@@ -60,8 +60,8 @@ export const REFERENCE_POINTS = {
    "drawn": 8,
    "lost": 7
   },
-  "measured": 41,
-  "tons": 9,
+  "measured": 42,
+  "tons": 10,
   "byTier": [
    19,
    9,
@@ -70,13 +70,13 @@ export const REFERENCE_POINTS = {
   ],
   "tonsByTier": [
    3,
-   4,
+   5,
    2,
    0
   ],
   "away": 18,
   "home": 24,
-  "awayTons": 3
+  "awayTons": 4
  },
  "Kane Williamson|NZ": {
   "hundreds": 33,

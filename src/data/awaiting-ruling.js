@@ -5,5 +5,4 @@
  * id -> why it is waiting
  */
 export const AWAITING_RULING = {
-  4660: 'Joe Root 148* v South Africa, Johannesburg, Dec 2026. Scores 44.1 against a bar of 45, before the occasion (law 7) is counted. See docs/drafts/ruling-root-148.md.',
 };
