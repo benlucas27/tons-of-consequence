@@ -15,6 +15,7 @@ import {
 import { calcVolatility, volatilityTier } from './volatility.js';
 import { answer, compareInnings, searchInnings, EXAMPLE_QUESTIONS } from './ask.js';
 import { COMPARE_SETS, setById, compareCareers, CAREERS_AS_OF } from './careerCompare.js';
+import { pendingText } from './careerCoverage.js';
 import { videoFor, watchUrl } from './videos.js';
 import { momentsFor, clock, watchUrl as podcastUrl, episodeLabel } from './helloSport.js';
 import { SITE_URL } from './site.js';
@@ -332,7 +333,7 @@ export function createServer() {
       whatTheirHundredsDid: table(r.reference),
       bestInnings: Object.fromEntries(r.players.map((p) => [p.name, p.innings.slice(0, 3).map((c) => summary(c, w.order, w.bias))])),
       weighting: weightingNote(w.order, w.bias),
-      notes: ['Average is runs per dismissal.', 'Career figures come from ball-by-record data (Cricsheet); each player\'s hundreds match the ranking exactly.'],
+      notes: ['Average is runs per dismissal.', r.pending.length ? `Career figures come from ball-by-ball data (Cricsheet). In the ranking but not yet in theNumbers: ${pendingText(r.pending)}.` : 'Career figures come from ball-by-ball data (Cricsheet); each player\'s hundreds match the ranking exactly.'],
     });
   });
 

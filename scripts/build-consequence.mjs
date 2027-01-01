@@ -29,6 +29,7 @@ import { ALL } from '../src/lib/dataset.js';
 import { displayName } from '../src/lib/scoring.js';
 import { DON } from '../src/data/the-don.js';
 import { FINAL_OLDER_RULINGS } from '../src/data/final-older-rulings.js';
+import { AWAITING_RULING } from '../src/data/awaiting-ruling.js';
 import { OLDER_RULINGS } from '../src/data/older-rulings.js';
 import { COMPARE_SETS } from '../src/data/compare-sets.js';
 import { tierOfOpponent } from '../src/lib/matchFacts.js';
@@ -172,6 +173,8 @@ for (const [id, v] of Object.entries(FINAL_OLDER_RULINGS)) {
   // the ruling disagrees with the rules, or has no ball-by-ball twin to keep: it stands, but if the ball-by-ball record exists it was made on that record
   out[id] = cur && cur[3] === 'b' && ['r', 'p'].includes(v[3]) ? [v[0], v[1], v[2], 'b'] : v;
 }
+// waiting for Ben: no verdict either way until he rules
+for (const id of Object.keys(AWAITING_RULING)) delete out[id];
 console.log(`${keptBallByBall} terse final rulings left in place where the ball-by-ball verdict agrees.`);
 fs.writeFileSync(path.join(root, 'docs/drafts/scores.json'), JSON.stringify(scoreDump));
 fs.writeFileSync(path.join(root, 'docs/drafts/review-rerun.json'), JSON.stringify(rerun, null, 1));
