@@ -4631,4 +4631,6 @@ export const CONSEQUENCE = {
   4657: [0,null,"A draw, and his side was never in danger of losing, so the hundred didn't save anything.","b"],
   4658: [0,null,"A draw, and his side was never in danger of losing, so the hundred didn't save anything.","b"],
   4659: [0,null,"A draw, and his side was never in danger of losing, so the hundred didn't save anything.","b"],
+  4661: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","b"],
+  4662: [0,null,"A loss: even a great hundred can't be a ton of consequence in a defeat.","b"],
 };

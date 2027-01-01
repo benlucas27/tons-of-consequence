@@ -53,10 +53,10 @@ export const REFERENCE_POINTS = {
   "awayTons": 0
  },
  "Joe Root|ENG": {
-  "hundreds": 41,
+  "hundreds": 42,
   "results": {
-   "known": 41,
-   "won": 26,
+   "known": 42,
+   "won": 27,
    "drawn": 8,
    "lost": 7
   },
@@ -64,7 +64,7 @@ export const REFERENCE_POINTS = {
   "tons": 9,
   "byTier": [
    19,
-   8,
+   9,
    14,
    0
   ],
@@ -74,7 +74,7 @@ export const REFERENCE_POINTS = {
    2,
    0
   ],
-  "away": 17,
+  "away": 18,
   "home": 24,
   "awayTons": 3
  },
@@ -469,18 +469,18 @@ export const REFERENCE_POINTS = {
   "awayTons": 3
  },
  "Travis Head|AUS": {
-  "hundreds": 13,
+  "hundreds": 14,
   "results": {
-   "known": 13,
+   "known": 14,
    "won": 11,
    "drawn": 1,
-   "lost": 1
+   "lost": 2
   },
-  "measured": 13,
+  "measured": 14,
   "tons": 6,
   "byTier": [
    8,
-   2,
+   3,
    3,
    0
   ],
@@ -491,7 +491,7 @@ export const REFERENCE_POINTS = {
    0
   ],
   "away": 1,
-  "home": 11,
+  "home": 12,
   "awayTons": 0
  },
  "Marnus Labuschagne|AUS": {
